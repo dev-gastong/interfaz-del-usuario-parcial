@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buen Hogar · Red de Refugios de Mascotas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/galeria.css">
+</head>
+
+<body>
+    <div class="galer-a-escritorio">
+        <!-- Cabecera de Navegación Principal -->
+        <header class="cabecera">
+            <a href="galeria.html" class="identidad" title="Buen Hogar - Inicio">
+                <div class="sello">
+                    <img class="paw-print" src="icons/paw-print0.svg" alt="Ícono de huella" width="24" height="24" />
+                </div>
+                <div class="marca">
+                    <span class="nombre">buen hogar</span>
+                    <span class="descriptor">RED DE REFUGIOS</span>
+                </div>
+            </a>
+            <nav class="navegaci-n" aria-label="Navegación del sitio">
+                <a href="#galeria" class="adopta">Encuentra a tu compañero</a>
+                <a href="#proceso" class="proceso">Cómo adoptar</a>
+                <a href="#refugios" class="refugios">Nuestros refugios</a>
+                <a href="#colaborar" class="bot-n">
+                    <span class="etiqueta">Quiero colaborar</span>
+                </a>
+            </nav>
+        </header>
+
+        <main class="contenido-principal">
+            <!-- Sección Héroe de Presentación -->
+            <section class="encuentra-un-hogar">
+                <div class="presentaci-n">
+                    <article class="promesa">
+                        <span class="categor-a">ADOPTAR CAMBIA DOS VIDAS</span>
+                        <h1 class="t-tulo">
+                            Un nuevo comienzo.
+                            <br />
+                            Un buen hogar.
+                        </h1>
+                        <p class="descripci-n">
+                            Conoce a quienes esperan una familia. Te acompañamos para que cada
+                            adopción sea una historia para toda la vida.
+                        </p>
+                        <a href="#galeria" class="bot-n2">
+                            <span class="etiqueta">Encuentra a tu compañero</span>
+                            <img class="arrow-down" src="icons/arrow-down0.svg" alt="" width="20" height="20" />
+                        </a>
+                        <p class="respaldo">
+                            Red de refugios y rescatistas unidos de Río Grande y Tierra del Fuego
+                        </p>
+                    </article>
+                    <aside class="retrato-destacado">
+                        <a href="ficha_luna.html" class="enlace-luna-destacada" title="Ver ficha completa de Luna">
+                            <img class="luna-en-el-refugio" src="Assets/luna_oficial_0.png" alt="Luna esperando adopción en el refugio" width="480" height="480" />
+                            <div class="presentaci-n-de-luna">
+                                <div class="datos">
+                                    <span class="nombre2">Hola, soy Luna</span>
+                                    <span class="descripci-n2">3 años · Lista para conocerte</span>
+                                </div>
+                                <img class="arrow-up-right" src="icons/arrow-up-right0.svg" alt="Ir a ficha de Luna" width="16" height="16" />
+                            </div>
+                        </a>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Sección de Compromisos de la Red -->
+            <section class="compromisos-de-la-red" id="refugios" aria-label="Compromisos y garantías de los refugios">
+                <article class="compromiso">
+                    <img class="shield-check" src="icons/shield-check0.svg" alt="" width="20" height="20" />
+                    <h3 class="beneficio">Refugios verificados</h3>
+                </article>
+                <article class="compromiso">
+                    <img class="stethoscope" src="icons/stethoscope0.svg" alt="" width="20" height="20" />
+                    <h3 class="beneficio">Atención veterinaria</h3>
+                </article>
+                <article class="compromiso">
+                    <img class="heart-handshake" src="icons/heart-handshake0.svg" alt="" width="20" height="20" />
+                    <h3 class="beneficio">Adopción acompañada</h3>
+                </article>
+            </section>
+
+            <!-- Galería Interactiva con Filtros -->
+            <section class="galer-a-de-adopci-n" id="galeria">
+                <header class="t-tulo-de-secci-n">
+                    <h2 class="t-tulo2">Tu compañero está aquí</h2>
+                    <p class="descripci-n3">
+                        Cada historia es única. Encuentra la que encaja con la tuya.
+                    </p>
+                </header>
+
+                <!-- Barra de Filtros -->
+                <form class="filtros-visibles" role="search" onsubmit="event.preventDefault();">
+                    <fieldset class="especie">
+                        <legend class="sr-only">Filtrar por especie</legend>
+                        <button type="button" class="etiqueta-de-estado filtro-chip activo">
+                            <span class="etiqueta2">Todos</span>
+                        </button>
+                        <button type="button" class="etiqueta-de-estado2 filtro-chip">
+                            <img class="dog" src="icons/dog0.svg" alt="" width="18" height="18" />
+                            <span class="etiqueta3">Perros</span>
+                        </button>
+                        <button type="button" class="etiqueta-de-estado2 filtro-chip">
+                            <img class="cat" src="icons/cat0.svg" alt="" width="18" height="18" />
+                            <span class="etiqueta3">Gatos</span>
+                        </button>
+                    </fieldset>
+
+                    <div class="edad-y-tama-o">
+                        <div class="filtro">
+                            <label for="filtro-edad" class="etiqueta4">Edad</label>
+                            <div class="selector">
+                                <select id="filtro-edad" name="edad" class="select-personalizado">
+                                    <option value="">Todas las edades</option>
+                                    <option value="cachorro">Cachorro (0-1 año)</option>
+                                    <option value="joven">Joven (1-3 años)</option>
+                                    <option value="adulto">Adulto (3-7 años)</option>
+                                    <option value="senior">Senior (+7 años)</option>
+                                </select>
+                                <img class="chevron-down" src="icons/chevron-down0.svg" alt="" width="16" height="16" />
+                            </div>
+                        </div>
+                        <div class="filtro">
+                            <label for="filtro-tamano" class="etiqueta4">Tamaño</label>
+                            <div class="selector">
+                                <select id="filtro-tamano" name="tamano" class="select-personalizado">
+                                    <option value="">Todos los tamaños</option>
+                                    <option value="pequeno">Pequeño</option>
+                                    <option value="mediano">Mediano</option>
+                                    <option value="grande">Grande</option>
+                                </select>
+                                <img class="chevron-down2" src="icons/chevron-down1.svg" alt="" width="16" height="16" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <fieldset class="compatibilidad">
+                        <legend class="etiqueta4">Compatibilidad</legend>
+                        <div class="opciones">
+                            <label class="opci-n">
+                                <input type="checkbox" name="ninos" class="checkbox-input" />
+                                <span class="casilla-sin-marcar"></span>
+                                <span class="etiqueta5">Con niños</span>
+                            </label>
+                            <label class="opci-n">
+                                <input type="checkbox" name="perros" class="checkbox-input" />
+                                <span class="casilla-sin-marcar"></span>
+                                <span class="etiqueta5">Con perros</span>
+                            </label>
+                            <label class="opci-n">
+                                <input type="checkbox" name="gatos" class="checkbox-input" />
+                                <span class="casilla-sin-marcar"></span>
+                                <span class="etiqueta5">Con gatos</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button type="reset" class="limpiar">Limpiar filtros</button>
+                </form>
+
+                <!-- Barra de Resultados y Ordenamiento -->
+                <div class="resultados">
+                    <span class="cantidad">6 compañeros te esperan</span>
+                    <div class="orden">
+                        <label for="orden-mascotas" class="ordenar">Ordenar:</label>
+                        <select id="orden-mascotas" class="select-orden">
+                            <option>más recientes</option>
+                            <option>menor a mayor edad</option>
+                            <option>mayor a menor edad</option>
+                        </select>
+                        <img class="chevron-down3" src="icons/chevron-down2.svg" alt="" width="16" height="16" />
+                    </div>
+                </div>
+
+                <!-- Grilla de Mascotas Disponibles -->
+                <div class="mascotas">
+                    <!-- Fila 1 de Mascotas -->
+                    <div class="fila-de-mascotas">
+                        <!-- Tarjeta 1: Luna (Destacada) -->
+                        <article class="tarjeta-de-mascota tarjeta-enlace">
+                            <div class="fotograf-a">
+                                <a href="ficha_luna.html" title="Ver ficha de Luna">
+                                    <img class="retrato" src="Assets/luna_oficial_0.png" alt="Luna - Mestiza de 3 años" width="380" height="280" />
+                                </a>
+                                <div class="disponibilidad">
+                                    <span class="etiqueta-de-estado2">
+                                        <span class="etiqueta3">En adopción</span>
+                                    </span>
+                                </div>
+                                <button type="button" class="favorito" aria-label="Guardar Luna en favoritos">
+                                    <img class="heart" src="icons/heart0.svg" alt="" width="18" height="18" />
+                                </button>
+                            </div>
+                            <div class="informaci-n">
+                                <div class="identidad2">
+                                    <h3 class="nombre3"><a href="ficha_luna.html">Luna</a></h3>
+                                    <img class="dog2" src="icons/dog1.svg" alt="Perro" width="18" height="18" />
+                                </div>
+                                <p class="caracter-sticas">3 años · Hembra · Mediana</p>
+                                <p class="personalidad">
+                                    Tranquila, cariñosa y fan de los paseos largos.
+                                </p>
+                                <div class="etiqueta-de-estado2">
+                                    <img class="check" src="icons/check0.svg" alt="" width="16" height="16" />
+                                    <span class="etiqueta3">Convive con niños</span>
+                                </div>
+                                <div class="procedencia">
+                                    <img class="map-pin" src="icons/map-pin0.svg" alt="" width="16" height="16" />
+                                    <span class="refugio">Refugio Los Olivos · Río Grande</span>
+                                </div>
+                                <a href="ficha_luna.html" class="ver-ficha">
+                                    <span class="acci-n">Conoce a Luna</span>
+                                    <img class="arrow-up-right2" src="icons/arrow-up-right1.svg" alt="" width="16" height="16" />
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Tarjeta 2: Simón -->
+                        <article class="tarjeta-de-mascota">
+                            <div class="fotograf-a">
+                                <a href="ficha_luna.html" title="Ver ficha de Simón">
+                                    <img class="retrato" src="Assets/simon.png" alt="Simón - Gato común de 2 años" width="380" height="280" />
+                                </a>
+                                <div class="disponibilidad">
+                                    <span class="etiqueta-de-estado2">
+                                        <span class="etiqueta3">En adopción</span>
+                                    </span>
+                                </div>
+                                <button type="button" class="favorito" aria-label="Guardar Simón en favoritos">
+                                    <img class="heart2" src="icons/heart1.svg" alt="" width="18" height="18" />
+                                </button>
+                            </div>
+                            <div class="informaci-n">
+                                <div class="identidad2">
+                                    <h3 class="nombre3"><a href="ficha_luna.html">Simón</a></h3>
+                                    <img class="cat2" src="icons/cat1.svg" alt="Gato" width="18" height="18" />
+                                </div>
+                                <p class="caracter-sticas">2 años · Macho · Pequeño</p>
+                                <p class="personalidad">
+                                    Un compañero curioso que busca un sofá a tu lado.
+                                </p>
+                                <div class="etiqueta-de-estado2">
+                                    <img class="check2" src="icons/check1.svg" alt="" width="16" height="16" />
+                                    <span class="etiqueta3">Convive con gatos</span>
+                                </div>
+                                <div class="procedencia">
+                                    <img class="map-pin2" src="icons/map-pin1.svg" alt="" width="16" height="16" />
+                                    <span class="refugio">Patitas Fueguinas · Río Grande</span>
+                                </div>
+                                <a href="ficha_luna.html" class="ver-ficha">
+                                    <span class="acci-n">Conoce a Simón</span>
+                                    <img class="arrow-up-right3" src="icons/arrow-up-right2.svg" alt="" width="16" height="16" />
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Tarjeta 3: Bruno -->
+                        <article class="tarjeta-de-mascota">
+                            <div class="fotograf-a">
+                                <a href="ficha_luna.html" title="Ver ficha de Bruno">
+                                    <img class="retrato" src="Assets/bruno.png" alt="Bruno - Mestizo grande de 5 años" width="380" height="280" />
+                                </a>
+                                <div class="disponibilidad">
+                                    <span class="etiqueta-de-estado2">
+                                        <span class="etiqueta3">En adopción</span>
+                                    </span>
+                                </div>
+                                <button type="button" class="favorito" aria-label="Guardar Bruno en favoritos">
+                                    <img class="heart3" src="icons/heart2.svg" alt="" width="18" height="18" />
+                                </button>
+                            </div>
+                            <div class="informaci-n">
+                                <div class="identidad2">
+                                    <h3 class="nombre3"><a href="ficha_luna.html">Bruno</a></h3>
+                                    <img class="dog3" src="icons/dog2.svg" alt="Perro" width="18" height="18" />
+                                </div>
+                                <p class="caracter-sticas">5 años · Macho · Grande</p>
+                                <p class="personalidad">
+                                    Leal y sereno. Su plan favorito es estar contigo.
+                                </p>
+                                <div class="etiqueta-de-estado2">
+                                    <img class="check3" src="icons/check2.svg" alt="" width="16" height="16" />
+                                    <span class="etiqueta3">Convive con perros</span>
+                                </div>
+                                <div class="procedencia">
+                                    <img class="map-pin3" src="icons/map-pin2.svg" alt="" width="16" height="16" />
+                                    <span class="refugio">Hogar del Viento · Tolhuin</span>
+                                </div>
+                                <a href="ficha_luna.html" class="ver-ficha">
+                                    <span class="acci-n">Conoce a Bruno</span>
+                                    <img class="arrow-up-right4" src="icons/arrow-up-right3.svg" alt="" width="16" height="16" />
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Fila 2 de Mascotas -->
+                    <div class="fila-de-mascotas">
+                        <!-- Tarjeta 4: Nala -->
+                        <article class="tarjeta-de-mascota">
+                            <div class="fotograf-a">
+                                <a href="ficha_luna.html" title="Ver ficha de Nala">
+                                    <img class="retrato" src="Assets/nala.png" alt="Nala - Gatita de 1 año" width="380" height="280" />
+                                </a>
+                                <div class="disponibilidad">
+                                    <span class="etiqueta-de-estado2">
+                                        <span class="etiqueta3">En adopción</span>
+                                    </span>
+                                </div>
+                                <button type="button" class="favorito" aria-label="Guardar Nala en favoritos">
+                                    <img class="heart4" src="icons/heart3.svg" alt="" width="18" height="18" />
+                                </button>
+                            </div>
+                            <div class="informaci-n">
+                                <div class="identidad2">
+                                    <h3 class="nombre3"><a href="ficha_luna.html">Nala</a></h3>
+                                    <img class="cat3" src="icons/cat2.svg" alt="Gato" width="18" height="18" />
+                                </div>
+                                <p class="caracter-sticas">1 año · Hembra · Pequeña</p>
+                                <p class="personalidad">
+                                    Juguetona y dulce, siempre lista para descubrir.
+                                </p>
+                                <div class="etiqueta-de-estado2">
+                                    <img class="check4" src="icons/check3.svg" alt="" width="16" height="16" />
+                                    <span class="etiqueta3">Convive con gatos</span>
+                                </div>
+                                <div class="procedencia">
+                                    <img class="map-pin4" src="icons/map-pin3.svg" alt="" width="16" height="16" />
+                                    <span class="refugio">Refugio del Estrecho · Río Grande</span>
+                                </div>
+                                <a href="ficha_luna.html" class="ver-ficha">
+                                    <span class="acci-n">Conoce a Nala</span>
+                                    <img class="arrow-up-right5" src="icons/arrow-up-right4.svg" alt="" width="16" height="16" />
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Tarjeta 5: Toby -->
+                        <article class="tarjeta-de-mascota">
+                            <div class="fotograf-a">
+                                <a href="ficha_luna.html" title="Ver ficha de Toby">
+                                    <img class="retrato" src="Assets/toby.png" alt="Toby - Cachorro de 8 meses" width="380" height="280" />
+                                </a>
+                                <div class="disponibilidad">
+                                    <span class="etiqueta-de-estado2">
+                                        <span class="etiqueta3">En adopción</span>
+                                    </span>
+                                </div>
+                                <button type="button" class="favorito" aria-label="Guardar Toby en favoritos">
+                                    <img class="heart5" src="icons/heart4.svg" alt="" width="18" height="18" />
+                                </button>
+                            </div>
+                            <div class="informaci-n">
+                                <div class="identidad2">
+                                    <h3 class="nombre3"><a href="ficha_luna.html">Toby</a></h3>
+                                    <img class="dog4" src="icons/dog3.svg" alt="Perro" width="18" height="18" />
+                                </div>
+                                <p class="caracter-sticas">8 meses · Macho · Mediano</p>
+                                <p class="personalidad">
+                                    Energía y alegría para una familia con tiempo.
+                                </p>
+                                <div class="etiqueta-de-estado2">
+                                    <img class="check5" src="icons/check4.svg" alt="" width="16" height="16" />
+                                    <span class="etiqueta3">Convive con niños</span>
+                                </div>
+                                <div class="procedencia">
+                                    <img class="map-pin5" src="icons/map-pin4.svg" alt="" width="16" height="16" />
+                                    <span class="refugio">Rescataditos de la Margen Sur · Río Grande</span>
+                                </div>
+                                <a href="ficha_luna.html" class="ver-ficha">
+                                    <span class="acci-n">Conoce a Toby</span>
+                                    <img class="arrow-up-right6" src="icons/arrow-up-right5.svg" alt="" width="16" height="16" />
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Tarjeta 6: Mora -->
+                        <article class="tarjeta-de-mascota">
+                            <div class="fotograf-a">
+                                <a href="ficha_luna.html" title="Ver ficha de Mora">
+                                    <img class="retrato" src="Assets/mora.png" alt="Mora - Gata de 7 años" width="380" height="280" />
+                                </a>
+                                <div class="disponibilidad">
+                                    <span class="etiqueta-de-estado2">
+                                        <span class="etiqueta3">En adopción</span>
+                                    </span>
+                                </div>
+                                <button type="button" class="favorito" aria-label="Guardar Mora en favoritos">
+                                    <img class="heart6" src="icons/heart5.svg" alt="" width="18" height="18" />
+                                </button>
+                            </div>
+                            <div class="informaci-n">
+                                <div class="identidad2">
+                                    <h3 class="nombre3"><a href="ficha_luna.html">Mora</a></h3>
+                                    <img class="cat4" src="icons/cat3.svg" alt="Gato" width="18" height="18" />
+                                </div>
+                                <p class="caracter-sticas">7 años · Hembra · Pequeña</p>
+                                <p class="personalidad">
+                                    La calma hecha gata. Disfruta de los pequeños mimos.
+                                </p>
+                                <div class="etiqueta-de-estado2">
+                                    <img class="check6" src="icons/check5.svg" alt="" width="16" height="16" />
+                                    <span class="etiqueta3">Hogar tranquilo</span>
+                                </div>
+                                <div class="procedencia">
+                                    <img class="map-pin6" src="icons/map-pin5.svg" alt="" width="16" height="16" />
+                                    <span class="refugio">Refugio San Roque · Ushuaia</span>
+                                </div>
+                                <a href="ficha_luna.html" class="ver-ficha">
+                                    <span class="acci-n">Conoce a Mora</span>
+                                    <img class="arrow-up-right7" src="icons/arrow-up-right6.svg" alt="" width="16" height="16" />
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="fin-de-resultados">
+                    Ya conociste a todos nuestros compañeros.
+                    <br />
+                    Seguimos rescatando nuevas historias cada día.
+                </div>
+            </section>
+
+            <!-- Sección de Llamado a la Acción y Proceso -->
+            <section class="adopci-n-consciente" id="proceso">
+                <h2 class="t-tulo3">Una decisión con el corazón. Y con compromiso.</h2>
+                <p class="descripci-n4">
+                    Conocernos, conversar y acompañarte: así construimos adopciones
+                    responsables. No tienes que hacerlo sin ayuda.
+                </p>
+                <a href="ficha_luna.html" class="bot-n">
+                    <span class="etiqueta">Conoce cómo es el proceso</span>
+                </a>
+            </section>
+        </main>
+
+        <!-- Pie de Página Institucional -->
+        <footer class="pie-de-p-gina" id="colaborar">
+            <div class="informaci-n2">
+                <div class="prop-sito">
+                    <span class="marca2">buen hogar</span>
+                    <p class="lema">
+                        Una red de refugios. Un compromiso para toda la vida.
+                    </p>
+                </div>
+                <div class="contacto">
+                    <a href="mailto:hola@buenhogar.org">Ayuda y contacto · hola@buenhogar.org</a>
+                </div>
+            </div>
+            <div class="separador"></div>
+            <div class="legal">
+                <small>© 2026 Buen Hogar · Adopción responsable · Privacidad · Accesibilidad · Aviso legal</small>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
+
+

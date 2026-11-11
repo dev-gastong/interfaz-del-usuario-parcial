@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postulación para Luna · Experiencia y Revisión · Buen Hogar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/experiencia_y_revision.css">
+</head>
+
+<body>
+    <div class="experiencia-y-revisi-n-escritorio">
+        <!-- Cabecera Institucional con Distintivo de Seguridad -->
+        <header class="cabecera">
+            <a href="galeria.html" class="identidad" title="Buen Hogar - Inicio">
+                <div class="sello">
+                    <img class="paw-print" src="icons/paw-print0.svg" alt="Ícono de huella" width="24" height="24" />
+                </div>
+                <div class="marca">
+                    <span class="nombre">buen hogar</span>
+                    <span class="descriptor">RED DE REFUGIOS</span>
+                </div>
+            </a>
+            <div class="seguridad">
+                <img class="shield-check" src="icons/shield-check0.svg" alt="" width="18" height="18" />
+                <span class="mensaje">Solicitud segura y confidencial</span>
+            </div>
+        </header>
+
+        <main class="postulaci-n" id="formulario-exp">
+            <!-- Botón Regresar a la ficha -->
+            <a href="ficha_luna.html" class="regresar" title="Volver a la ficha de Luna">← Volver a la ficha de Luna</a>
+
+            <!-- Introducción de la etapa -->
+            <header class="introducci-n">
+                <span class="secci-n">POSTULACIÓN DE ADOPCIÓN</span>
+                <h1 class="t-tulo">El último paso, antes de conoceros</h1>
+                <p class="descripci-n">
+                    Cuéntanos tu experiencia y revisa los datos. Podrás corregirlos antes de enviar.
+                </p>
+            </header>
+
+            <!-- Barra de Progreso / Stepper -->
+            <nav class="progreso-de-postulaci-n" aria-label="Progreso de postulación">
+                <div class="etapas">
+                    <a href="datos_personales.html" class="etapa completada" title="Modificar datos personales">
+                        <div class="descripci-n2">
+                            <div class="n-mero">
+                                <span class="n-mero-de-paso">✓</span>
+                            </div>
+                            <span class="etiqueta">Datos personales</span>
+                        </div>
+                        <div class="indicador"></div>
+                    </a>
+                    <a href="vivienda.html" class="etapa completada" title="Modificar vivienda">
+                        <div class="descripci-n2">
+                            <div class="n-mero">
+                                <span class="n-mero-de-paso">✓</span>
+                            </div>
+                            <span class="etiqueta">Tu vivienda</span>
+                        </div>
+                        <div class="indicador"></div>
+                    </a>
+                    <div class="etapa activo">
+                        <div class="descripci-n2">
+                            <div class="n-mero">
+                                <span class="n-mero-de-paso">3</span>
+                            </div>
+                            <span class="etiqueta2">Experiencia y revisión</span>
+                        </div>
+                        <div class="indicador"></div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="contenido">
+                <!-- Formulario Etapa 3 y Revisión -->
+                <form class="formulario" action="confirmacion.html" method="get">
+                    <!-- Experiencia previa -->
+                    <fieldset class="experiencia-previa">
+                        <legend class="pregunta">¿Has cuidado de una mascota antes? *</legend>
+                        <div class="opciones-de-experiencia">
+                            <label class="opci-n opci-n-activa">
+                                <input type="radio" name="experiencia" value="si" class="radio-oculto" checked />
+                                <span class="contenido2">
+                                    <strong class="t-tulo2">Sí, tengo experiencia</strong>
+                                </span>
+                                <span class="indicador-radio">
+                                    <img class="circle-check" src="icons/circle-check0.svg" alt="" width="18" height="18" />
+                                </span>
+                            </label>
+                            <label class="opci-n opci-n2">
+                                <input type="radio" name="experiencia" value="primera_vez" class="radio-oculto" />
+                                <span class="contenido2">
+                                    <strong class="t-tulo2">Sería la primera vez</strong>
+                                </span>
+                                <span class="indicador-radio">
+                                    <img class="circle" src="icons/circle0.svg" alt="" width="18" height="18" />
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Detalle de experiencia -->
+                    <div class="campo-de-formulario">
+                        <label for="input-detalle" class="etiqueta3">Cuéntanos un poco más *</label>
+                        <div class="entrada">
+                            <textarea id="input-detalle" name="detalle_experiencia" class="valor-textarea" rows="4" required>Conviví con un mestizo durante 11 años aquí en la isla. Sé lo que implica el cuidado en invierno: paseos en horarios con luz, cuidado de almohadillas por la nieve y la escarcha, y garantizar que duerma siempre adentro al calor de la casa. Queremos darle a Luna un hogar definitivo y seguro.</textarea>
+                        </div>
+                        <span class="ayuda-y-validaci-n">
+                            Tu experiencia nos ayuda a acompañarte mejor.
+                        </span>
+                    </div>
+
+                    <!-- Otras mascotas -->
+                    <fieldset class="otras-mascotas">
+                        <legend class="pregunta2">¿Viven otros animales en casa? *</legend>
+                        <div class="opciones-de-convivencia">
+                            <label class="opci-n opci-n-activa">
+                                <input type="radio" name="otros_animales" value="no" class="radio-oculto" checked />
+                                <span class="contenido2">
+                                    <strong class="t-tulo2">No</strong>
+                                </span>
+                                <span class="indicador-radio">
+                                    <img class="circle-check2" src="icons/circle-check1.svg" alt="" width="18" height="18" />
+                                </span>
+                            </label>
+                            <label class="opci-n opci-n2">
+                                <input type="radio" name="otros_animales" value="si" class="radio-oculto" />
+                                <span class="contenido2">
+                                    <strong class="t-tulo2">Sí</strong>
+                                </span>
+                                <span class="indicador-radio">
+                                    <img class="circle2" src="icons/circle1.svg" alt="" width="18" height="18" />
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="separador"></div>
+
+                    <!-- Revisión de la Solicitud -->
+                    <section class="revisi-n-de-la-solicitud" aria-label="Revisión de respuestas anteriores">
+                        <h2 class="t-tulo3">Todo listo. ¿Lo revisamos?</h2>
+                        <p class="ayuda">
+                            Esta es la información que recibirá el equipo de Los Olivos.
+                        </p>
+
+                        <!-- Resumen Paso 1 -->
+                        <article class="secci-n-de-revisi-n">
+                            <div class="encabezado">
+                                <h3 class="secci-n2">01 · Tus datos personales</h3>
+                                <a href="datos_personales.html" class="editar" title="Modificar datos personales">Editar</a>
+                            </div>
+                            <p class="dato">Ana García López · 14/06/1994</p>
+                            <p class="dato">ana.garcia@email.com · +54 9 2964 55-4321</p>
+                            <p class="dato">Río Grande · 9420 (Tierra del Fuego)</p>
+                        </article>
+
+                        <!-- Resumen Paso 2 -->
+                        <article class="secci-n-de-revisi-n">
+                            <div class="encabezado">
+                                <h3 class="secci-n2">02 · Tu vivienda</h3>
+                                <a href="vivienda.html" class="editar" title="Modificar datos de vivienda">Editar</a>
+                            </div>
+                            <p class="dato">Casa con patio cerrado · Vivienda propia</p>
+                            <p class="dato">Av. San Martín 680 (B° Chacra II) · Río Grande</p>
+                            <p class="dato">2 adultos · Sin niños · Sin otros animales</p>
+                            <p class="dato">4 horas sola al día · Cerramiento de 1,8 m y resguardo invernal</p>
+                        </article>
+
+                        <!-- Resumen Paso 3 -->
+                        <article class="secci-n-de-revisi-n">
+                            <div class="encabezado">
+                                <h3 class="secci-n2">03 · Tu experiencia</h3>
+                                <a href="#formulario-exp" class="editar" title="Modificar experiencia">Editar</a>
+                            </div>
+                            <p class="dato">11 años cuidando de un perro en la isla</p>
+                            <p class="dato">Paseos abrigados, alimentación y atención veterinaria local.</p>
+                            <p class="dato">Solicitud para Luna · BH-0241</p>
+                        </article>
+                    </section>
+
+                    <!-- Compromisos y Consentimiento -->
+                    <fieldset class="compromisos-de-adopci-n">
+                        <legend class="sr-only">Compromisos de adopción responsable</legend>
+                        <label class="compromiso-aceptado">
+                            <input type="checkbox" name="compromiso1" class="checkbox-input" checked required />
+                            <span class="declaraci-n">
+                                Me comprometo a cubrir las necesidades de Luna y a participar en
+                                el seguimiento de la adopción. *
+                            </span>
+                        </label>
+                        <label class="compromiso-aceptado">
+                            <input type="checkbox" name="compromiso2" class="checkbox-input" checked required />
+                            <span class="declaraci-n">
+                                Confirmo que los datos son correctos y entiendo que enviar la
+                                solicitud no garantiza la adopción. *
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <!-- Nota Informativa -->
+                    <div class="nota-informativa">
+                        <img class="info" src="icons/info0.svg" alt="" width="20" height="20" />
+                        <div class="contenido3">
+                            <strong class="t-tulo2">El siguiente paso es conversar</strong>
+                            <p class="descripci-n3">
+                                Revisaremos tu solicitud y te contactaremos en 3–5 días
+                                laborables. Después, organizaremos un encuentro con Luna.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Navegación del Formulario y Envío -->
+                    <div class="navegaci-n-del-formulario">
+                        <div class="separador"></div>
+                        <div class="acciones">
+                            <a href="vivienda.html" class="bot-n">
+                                <span class="etiqueta4">Paso anterior</span>
+                            </a>
+                            <button type="submit" class="bot-n2">
+                                <span class="etiqueta4">Enviar postulación</span>
+                                <img class="send" src="icons/send0.svg" alt="" width="18" height="18" />
+                            </button>
+                        </div>
+                        <div class="salir">
+                            <a href="galeria.html" class="cancelar">
+                                Cancelar postulación y regresar al inicio
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Resumen Lateral de Luna -->
+                <aside class="resumen-de-adopci-n" aria-label="Resumen de la mascota que estás postulando">
+                    <span class="sobre-tu-postulaci-n">UN HOGAR PARA LUNA</span>
+                    <img class="retrato-de-luna" src="Assets/luna_oficial_0.png" alt="Luna - Perfil" width="320" height="240" />
+                    <div class="identidad2">
+                        <strong class="nombre2">Luna</strong>
+                        <div class="etiqueta-de-estado">
+                            <span class="etiqueta5">En adopción</span>
+                        </div>
+                    </div>
+                    <p class="caracter-sticas">3 años · Hembra · Tamaño mediano</p>
+                    <p class="refugio">Refugio Los Olivos · Río Grande</p>
+                    <div class="separador"></div>
+                    <p class="compromiso">
+                        Adoptar es el comienzo de una vida juntos. Revisamos cada solicitud
+                        para encontrar el mejor hogar para Luna.
+                    </p>
+                    <div class="acompa-amiento">
+                        <img class="message-circle" src="icons/message-circle0.svg" alt="" width="18" height="18" />
+                        <span class="ayuda2">Te acompañamos en cada paso</span>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Pie de Página Institucional -->
+        <footer class="pie-de-p-gina">
+            <div class="informaci-n">
+                <div class="prop-sito">
+                    <span class="marca2">buen hogar</span>
+                    <p class="lema">
+                        Una red de refugios. Un compromiso para toda la vida.
+                    </p>
+                </div>
+                <div class="contacto">
+                    <a href="mailto:hola@buenhogar.org">Ayuda y contacto · hola@buenhogar.org</a>
+                </div>
+            </div>
+            <div class="separador2"></div>
+            <div class="legal">
+                <small>© 2026 Buen Hogar · Adopción responsable · Privacidad · Accesibilidad · Aviso legal</small>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
+
+

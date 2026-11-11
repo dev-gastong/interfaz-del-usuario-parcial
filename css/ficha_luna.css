@@ -1,0 +1,930 @@
+/* ==========================================================================
+   Buen Hogar - Ficha Detallada de Mascota: Luna
+   Estilos CSS adaptativos y semánticos
+   ========================================================================== */
+
+/* Reseteo y Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #1d3557;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Contenedor Principal */
+.ficha-de-luna-escritorio {
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+.cabecera {
+    border-bottom: 1px solid rgba(69, 123, 157, 0.25);
+    padding: 0 80px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 96px;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.identidad {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+}
+
+.identidad:hover .sello {
+    transform: scale(1.05);
+}
+
+.sello {
+    background: #457b9d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.paw-print {
+    width: 24px;
+    height: 24px;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.nombre {
+    color: #1d3557;
+    font-size: 21px;
+    letter-spacing: -0.7px;
+    font-weight: 700;
+}
+
+.descriptor {
+    color: #457b9d;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.navegaci-n {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    align-items: center;
+}
+
+.adopta {
+    color: #457b9d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.proceso,
+.refugios {
+    color: #1d3557;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.proceso:hover,
+.refugios:hover {
+    color: #457b9d;
+}
+
+.bot-n {
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid rgba(69, 123, 157, 0.25);
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    color: #1d3557;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.bot-n:hover {
+    background: #eef2f5;
+    border-color: #457b9d;
+    transform: translateY(-1px);
+}
+
+.bot-n .etiqueta {
+    color: #1d3557;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Cuerpo de la Ficha
+   -------------------------------------------------------------------------- */
+.ficha-de-adopci-n {
+    padding: 32px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* Migas de Pan */
+.ruta {
+    color: #457b9d;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.enlace-ruta {
+    color: #457b9d;
+    font-weight: 600;
+}
+
+.enlace-ruta:hover {
+    color: #1d3557;
+    text-decoration: underline;
+}
+
+.item-actual {
+    color: #1d3557;
+    font-weight: 700;
+}
+
+/* Presentación: Galería y Columna de Luna */
+.presentaci-n {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+    align-items: start;
+    width: 100%;
+}
+
+/* Galería de Fotos */
+.galer-a-de-luna {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.foto-principal {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e9ecef;
+    box-shadow: 0 8px 24px rgba(69, 123, 157, 0.12);
+}
+
+.retrato-de-luna {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+.contador-de-fotos {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(29, 53, 87, 0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.miniaturas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.foto-seleccionada,
+.foto-de-la-galer-a {
+    border-radius: 12px;
+    overflow: hidden;
+    height: 110px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.foto-seleccionada {
+    border-color: #457b9d;
+    box-shadow: 0 0 0 2px rgba(69, 123, 157, 0.3);
+}
+
+.foto-de-la-galer-a:hover {
+    border-color: rgba(69, 123, 157, 0.5);
+    opacity: 0.9;
+}
+
+.fotograf-a {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cr-dito {
+    color: #6c757d;
+    font-size: 13px;
+    font-style: italic;
+    text-align: right;
+}
+
+/* Columna: Conoce a Luna */
+.conoce-a-luna {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(69, 123, 157, 0.2);
+    padding: 36px 32px;
+    box-shadow: 0 4px 16px rgba(69, 123, 157, 0.08);
+}
+
+.estado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.etiqueta-de-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fdf0ed;
+    border-radius: 20px;
+    padding: 6px 14px;
+}
+
+.etiqueta2 {
+    color: #e76f51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.identificador {
+    color: #6c757d;
+    font-size: 13px;
+    font-family: monospace;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.identidad2 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nombre2 {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.personalidad {
+    color: #457b9d;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.datos-principales {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(69, 123, 157, 0.15);
+    border-bottom: 1px solid rgba(69, 123, 157, 0.15);
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.etiqueta3 {
+    color: #6c757d;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.valor {
+    color: #1d3557;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.descripci-n {
+    color: #4a5568;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.ubicaci-n {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1d3557;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.iniciar-adopci-n {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.bot-n2 {
+    background: #f4a261;
+    border-radius: 12px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 52px;
+    color: #1d3557;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(244, 162, 97, 0.35);
+    transition: all 0.2s ease;
+}
+
+.bot-n2:hover {
+    background: #e76f51;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(231, 111, 81, 0.45);
+}
+
+.bot-n2:hover img {
+    filter: brightness(0) invert(1);
+    transform: translateX(4px);
+}
+
+.arrow-right {
+    transition: transform 0.2s ease;
+}
+
+.expectativa {
+    color: #6c757d;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.consulta {
+    text-align: center;
+    color: #457b9d;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.consulta:hover {
+    color: #1d3557;
+}
+
+.separador {
+    height: 1px;
+    background: rgba(69, 123, 157, 0.15);
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Conocer Antes de Adoptar: Historia, Cuidados y Salud
+   -------------------------------------------------------------------------- */
+.conocer-antes-de-adoptar {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+}
+
+.historia-y-cuidados {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.historia-y-car-cter {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(69, 123, 157, 0.18);
+    padding: 32px;
+}
+
+.t-tulo {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.historia {
+    color: #4a5568;
+    font-size: 15px;
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.car-cter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.car-cter .etiqueta-de-estado {
+    background: #eef4f8;
+}
+
+.car-cter .etiqueta2 {
+    color: #457b9d;
+}
+
+.su-hogar-ideal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(69, 123, 157, 0.18);
+    padding: 32px;
+}
+
+.requisito-de-cuidado {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.requisito-de-cuidado img {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.requisito-de-cuidado .contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.t-tulo2 {
+    color: #1d3557;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Columna: Salud y Acompañamiento */
+.acompa-amiento {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.salud-y-bienestar {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(69, 123, 157, 0.18);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.t-tulo3 {
+    color: #1d3557;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.estado-sanitario {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.estado-sanitario img {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.descripci-n2 {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.t-tulo4 {
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.detalle {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.nota-sanitaria {
+    color: #457b9d;
+    font-size: 13px;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px solid rgba(69, 123, 157, 0.12);
+}
+
+.nota-informativa {
+    background: #eef4f8;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.nota-informativa img {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.nota-informativa .contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.t-tulo5 {
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.descripci-n3 {
+    color: #457b9d;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Refugio Responsable
+   -------------------------------------------------------------------------- */
+.refugio-responsable {
+    background: #1d3557;
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.refugio-responsable .etiqueta-de-estado {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.refugio-responsable .etiqueta2 {
+    color: #f8f9fa;
+}
+
+.refugio-responsable .shield-check {
+    stroke: #ffffff;
+}
+
+.t-tulo6 {
+    font-family: "Lora", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.refugio-responsable .descripci-n {
+    color: rgba(248, 249, 250, 0.85);
+    font-size: 16px;
+    max-width: 640px;
+}
+
+.bot-n3 {
+    background: #f4a261;
+    border-radius: 12px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.bot-n3:hover {
+    background: #e76f51;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.bot-n3:hover img {
+    filter: brightness(0) invert(1);
+    transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Pie de Página
+   -------------------------------------------------------------------------- */
+.pie-de-p-gina {
+    background: #1d3557;
+    color: #f8f9fa;
+    padding: 48px 80px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: auto;
+}
+
+.informaci-n {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.prop-sito {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.marca2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.lema {
+    font-size: 14px;
+    color: rgba(248, 249, 250, 0.75);
+}
+
+.contacto a {
+    color: #f4a261;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.contacto a:hover {
+    text-decoration: underline;
+}
+
+.separador2 {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    width: 100%;
+}
+
+.legal {
+    text-align: center;
+    color: rgba(248, 249, 250, 0.6);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (3 PANTALLAS: Desktop, Tablet y Móvil)
+   ========================================================================== */
+
+/* TABLET (768px a 1024px) */
+@media screen and (max-width: 1024px) {
+    .cabecera {
+        padding: 0 32px;
+        height: 80px;
+    }
+
+    .ficha-de-adopci-n {
+        padding: 24px 32px 48px;
+        gap: 32px;
+    }
+
+    .presentaci-n {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .retrato-de-luna {
+        height: 380px;
+    }
+
+    .conocer-antes-de-adoptar {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .refugio-responsable {
+        padding: 36px;
+    }
+
+    .pie-de-p-gina {
+        padding: 40px 32px 24px;
+    }
+}
+
+/* CELULAR NORMALITO / MOBILE (menor a 768px) */
+@media screen and (max-width: 768px) {
+    .cabecera {
+        padding: 12px 16px;
+        height: auto;
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+    }
+
+    .navegaci-n {
+        width: 100%;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+
+    .navegaci-n .bot-n {
+        height: 38px;
+        padding: 0 14px;
+        margin-left: auto;
+    }
+
+    .ficha-de-adopci-n {
+        padding: 20px 16px 36px;
+        gap: 24px;
+    }
+
+    .ruta {
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    .presentaci-n {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .retrato-de-luna {
+        height: 280px;
+    }
+
+    .miniaturas {
+        gap: 10px;
+    }
+
+    .foto-seleccionada,
+    .foto-de-la-galer-a {
+        height: 80px;
+    }
+
+    .conoce-a-luna {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .nombre2 {
+        font-size: 32px;
+    }
+
+    .datos-principales {
+        gap: 8px;
+    }
+
+    .bot-n2,
+    .bot-n3 {
+        width: 100%;
+    }
+
+    .conocer-antes-de-adoptar {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .historia-y-car-cter,
+    .su-hogar-ideal,
+    .salud-y-bienestar {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .t-tulo {
+        font-size: 22px;
+    }
+
+    .refugio-responsable {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .t-tulo6 {
+        font-size: 24px;
+    }
+
+    .pie-de-p-gina {
+        padding: 32px 16px 20px;
+    }
+
+    .informaci-n {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}

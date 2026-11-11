@@ -1,0 +1,849 @@
+/* ==========================================================================
+   Buen Hogar - Pantalla de Confirmación y Comprobante Digital
+   Estilos CSS adaptativos y semánticos
+   ========================================================================== */
+
+/* Reseteo y Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #1d3557;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Contenedor Principal */
+.confirmaci-n-escritorio {
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera con Distintivo de Seguridad
+   -------------------------------------------------------------------------- */
+.cabecera {
+    border-bottom: 1px solid rgba(69, 123, 157, 0.25);
+    padding: 0 80px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 96px;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.identidad {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+}
+
+.sello {
+    background: #457b9d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.paw-print {
+    width: 24px;
+    height: 24px;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.nombre {
+    color: #1d3557;
+    font-size: 21px;
+    letter-spacing: -0.7px;
+    font-weight: 700;
+}
+
+.descriptor {
+    color: #457b9d;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.seguridad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #457b9d;
+    font-size: 13px;
+    font-weight: 600;
+    background: #eef4f8;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Cuerpo de Confirmación
+   -------------------------------------------------------------------------- */
+.confirmaci-n-de-adopci-n {
+    padding: 48px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Sección Superior: Mensaje y Comprobante */
+.confirmaci-n-y-comprobante {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+    align-items: center;
+    width: 100%;
+}
+
+.solicitud-recibida {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.sello-de-xito {
+    background: #2b7a4b;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(43, 122, 75, 0.25);
+}
+
+.sello-de-xito .check {
+    width: 28px;
+    height: 28px;
+    stroke: #ffffff;
+}
+
+.estado {
+    color: #2b7a4b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.t-tulo {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.agradecimiento {
+    color: #4a5568;
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 560px;
+}
+
+.confirmaci-n-por-correo {
+    background: #ffffff;
+    border: 1px solid rgba(69, 123, 157, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 560px;
+}
+
+.confirmaci-n-por-correo img {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.correo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.t-tulo2 {
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.destinatario {
+    color: #457b9d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Tarjeta / Comprobante de Solicitud */
+.comprobante-de-solicitud {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(69, 123, 157, 0.25);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(69, 123, 157, 0.1);
+}
+
+.luna {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.mascota {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nombre2 {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.etiqueta-de-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f7f4;
+    border-radius: 12px;
+    padding: 4px 12px;
+}
+
+.etiqueta {
+    color: #2b7a4b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.datos-de-luna {
+    color: #457b9d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.refugio {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.separador {
+    height: 1px;
+    background: rgba(69, 123, 157, 0.15);
+    width: 100%;
+}
+
+.referencia {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.etiqueta2 {
+    color: #6c757d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.c-digo {
+    color: #1d3557;
+    font-family: monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.fecha {
+    color: #457b9d;
+    font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Seguimiento y Próximos Pasos
+   -------------------------------------------------------------------------- */
+.seguimiento {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+    align-items: start;
+    width: 100%;
+}
+
+.pr-ximos-pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(69, 123, 157, 0.18);
+    padding: 32px;
+}
+
+.t-tulo3 {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.siguiente-etapa {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.siguiente-etapa .n-mero {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1d3557;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.siguiente-etapa .contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.t-tulo4 {
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.siguiente-etapa .descripci-n {
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ayuda {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.nota-informativa {
+    background: #eef4f8;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.nota-informativa img {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.nota-informativa .contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.descripci-n2 {
+    color: #457b9d;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.contacto {
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contacto a {
+    color: #457b9d;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Acciones Finales
+   -------------------------------------------------------------------------- */
+.acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+}
+
+.bot-n {
+    background: #1d3557;
+    border-radius: 12px;
+    padding: 0 28px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(29, 53, 87, 0.25);
+    transition: all 0.2s ease;
+}
+
+.bot-n:hover {
+    background: #457b9d;
+    transform: translateY(-2px);
+}
+
+.bot-n .arrow-right {
+    filter: brightness(0) invert(1);
+}
+
+.bot-n2 {
+    background: #ffffff;
+    border: 1px solid rgba(69, 123, 157, 0.3);
+    border-radius: 12px;
+    padding: 0 28px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(69, 123, 157, 0.08);
+    transition: all 0.2s ease;
+}
+
+.bot-n2:hover {
+    background: #f0f4f8;
+    border-color: #457b9d;
+    transform: translateY(-2px);
+}
+
+.volver-a-la-mascota {
+    color: #457b9d;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    display: inline-block;
+    padding: 8px 12px;
+}
+
+.volver-a-la-mascota:hover {
+    color: #1d3557;
+}
+
+/* --------------------------------------------------------------------------
+   Pie de Página
+   -------------------------------------------------------------------------- */
+.pie-de-p-gina {
+    background: #1d3557;
+    color: #f8f9fa;
+    padding: 48px 80px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: auto;
+}
+
+.informaci-n {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.prop-sito {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.marca2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.lema {
+    font-size: 14px;
+    color: rgba(248, 249, 250, 0.75);
+}
+
+.contacto2 a {
+    color: #f4a261;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.contacto2 a:hover {
+    text-decoration: underline;
+}
+
+.separador2 {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    width: 100%;
+}
+
+.legal {
+    text-align: center;
+    color: rgba(248, 249, 250, 0.6);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN (Para "Descargar comprobante")
+   ========================================================================== */
+@media print {
+    .cabecera,
+    .seguimiento,
+    .acciones,
+    .pie-de-p-gina,
+    .confirmaci-n-por-correo {
+        display: none !important;
+    }
+
+    body,
+    .confirmaci-n-escritorio {
+        background: #ffffff !important;
+    }
+
+    .confirmaci-n-de-adopci-n {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .confirmaci-n-y-comprobante {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+
+    .comprobante-de-solicitud {
+        border: 2px solid #1d3557 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (3 PANTALLAS: Desktop, Tablet y Móvil)
+   ========================================================================== */
+
+/* TABLET (768px a 1024px) */
+@media screen and (max-width: 1024px) {
+    .cabecera {
+        padding: 0 32px;
+        height: 80px;
+    }
+
+    .confirmaci-n-de-adopci-n {
+        padding: 36px 32px 48px;
+        gap: 36px;
+    }
+
+    .confirmaci-n-y-comprobante {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .seguimiento {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .pie-de-p-gina {
+        padding: 40px 32px 24px;
+    }
+}
+
+/* CELULAR NORMALITO / MOBILE (menor a 768px) */
+@media screen and (max-width: 768px) {
+    .cabecera {
+        padding: 12px 16px;
+        height: auto;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .seguridad {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .confirmaci-n-de-adopci-n {
+        padding: 24px 16px 36px;
+        gap: 28px;
+    }
+
+    .confirmaci-n-y-comprobante {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .t-tulo {
+        font-size: 28px;
+    }
+
+    .agradecimiento {
+        font-size: 15px;
+    }
+
+    .comprobante-de-solicitud {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .c-digo {
+        font-size: 18px;
+    }
+
+    .seguimiento {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .pr-ximos-pasos {
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+
+    .acciones {
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .bot-n,
+    .bot-n2 {
+        width: 100%;
+    }
+
+    .pie-de-p-gina {
+        padding: 32px 16px 20px;
+    }
+
+    .informaci-n {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN (Para "Descargar comprobante")
+   ========================================================================== */
+@media print {
+    .cabecera,
+    .seguimiento,
+    .acciones,
+    .pie-de-p-gina,
+    .confirmaci-n-por-correo {
+        display: none !important;
+    }
+
+    body,
+    .confirmaci-n-escritorio {
+        background: #ffffff !important;
+    }
+
+    .confirmaci-n-de-adopci-n {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .confirmaci-n-y-comprobante {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+
+    .comprobante-de-solicitud {
+        border: 2px solid #1d3557 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (3 PANTALLAS: Desktop, Tablet y Móvil)
+   ========================================================================== */
+
+/* TABLET (768px a 1024px) */
+@media screen and (max-width: 1024px) {
+    .cabecera {
+        padding: 0 32px;
+        height: 80px;
+    }
+
+    .confirmaci-n-de-adopci-n {
+        padding: 36px 32px 48px;
+        gap: 36px;
+    }
+
+    .confirmaci-n-y-comprobante {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .seguimiento {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .pie-de-p-gina {
+        padding: 40px 32px 24px;
+    }
+}
+
+/* CELULAR NORMALITO / MOBILE (menor a 768px) */
+@media screen and (max-width: 768px) {
+    .cabecera {
+        padding: 12px 16px;
+        height: auto;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .seguridad {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .confirmaci-n-de-adopci-n {
+        padding: 24px 16px 36px;
+        gap: 28px;
+    }
+
+    .confirmaci-n-y-comprobante {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .t-tulo {
+        font-size: 28px;
+    }
+
+    .agradecimiento {
+        font-size: 15px;
+    }
+
+    .comprobante-de-solicitud {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .c-digo {
+        font-size: 18px;
+    }
+
+    .seguimiento {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .pr-ximos-pasos {
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+
+    .acciones {
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .bot-n,
+    .bot-n2 {
+        width: 100%;
+    }
+
+    .pie-de-p-gina {
+        padding: 32px 16px 20px;
+    }
+
+    .informaci-n {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}

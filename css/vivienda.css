@@ -1,0 +1,832 @@
+/* ==========================================================================
+   Buen Hogar - Formulario de Adopción: Paso 2 Tu Vivienda
+   Estilos CSS adaptativos y semánticos
+   ========================================================================== */
+
+/* Reseteo y Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #1d3557;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Contenedor Principal */
+.vivienda-escritorio {
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera con Distintivo de Seguridad
+   -------------------------------------------------------------------------- */
+.cabecera {
+    border-bottom: 1px solid rgba(69, 123, 157, 0.25);
+    padding: 0 80px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 96px;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.identidad {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+}
+
+.sello {
+    background: #457b9d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.paw-print {
+    width: 24px;
+    height: 24px;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.nombre {
+    color: #1d3557;
+    font-size: 21px;
+    letter-spacing: -0.7px;
+    font-weight: 700;
+}
+
+.descriptor {
+    color: #457b9d;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.seguridad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #457b9d;
+    font-size: 13px;
+    font-weight: 600;
+    background: #eef4f8;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Postulación y Progreso
+   -------------------------------------------------------------------------- */
+.postulaci-n {
+    padding: 32px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.regresar {
+    color: #457b9d;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+.regresar:hover {
+    color: #1d3557;
+    text-decoration: underline;
+}
+
+.introducci-n {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.secci-n {
+    color: #457b9d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.t-tulo {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.descripci-n {
+    color: #457b9d;
+    font-size: 16px;
+}
+
+/* Stepper */
+.progreso-de-postulaci-n {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(69, 123, 157, 0.18);
+    padding: 20px 28px;
+}
+
+.etapas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.etapa {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.descripci-n2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.n-mero,
+.n-mero2 {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.n-mero {
+    background: #1d3557;
+    color: #ffffff;
+}
+
+.etapa.completada .n-mero {
+    background: #2b7a4b;
+    color: #ffffff;
+}
+
+.n-mero2 {
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+.etiqueta {
+    color: #1d3557;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.etiqueta2 {
+    color: #1d3557;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.indicador {
+    height: 4px;
+    background: #1d3557;
+    border-radius: 2px;
+    width: 100%;
+}
+
+.etapa.completada .indicador {
+    background: #2b7a4b;
+}
+
+.indicador2 {
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Contenido Principal: Formulario y Sidebar
+   -------------------------------------------------------------------------- */
+.contenido {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+}
+
+.formulario {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(69, 123, 157, 0.2);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    box-shadow: 0 4px 16px rgba(69, 123, 157, 0.06);
+}
+
+/* Opciones de Vivienda y Tenencia */
+.pregunta,
+.pregunta2 {
+    color: #1d3557;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.tipos-de-vivienda,
+.r-gimen-de-vivienda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.radio-oculto {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opci-n {
+    background: #f8f9fa;
+    border: 1px solid rgba(69, 123, 157, 0.25);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.opci-n:hover {
+    border-color: #457b9d;
+    background: #f0f4f8;
+}
+
+.opci-n2,
+.opci-n:has(.radio-oculto:checked) {
+    background: #eef4f8;
+    border-color: #457b9d;
+    box-shadow: 0 0 0 2px rgba(69, 123, 157, 0.2);
+}
+
+.opci-n .contenido2 {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    margin-left: 6px;
+}
+
+.t-tulo2 {
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.indicador-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Campos de formulario */
+.campo-de-formulario,
+.campo-de-formulario2 {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.etiqueta3 {
+    color: #1d3557;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.entrada,
+.entrada2 {
+    background: #f8f9fa;
+    border: 1px solid rgba(69, 123, 157, 0.25);
+    border-radius: 12px;
+    padding: 0 16px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.entrada:focus-within,
+.entrada2:focus-within {
+    border-color: #457b9d;
+    box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.15);
+    background: #ffffff;
+}
+
+.valor-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.entrada2 img {
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.ayuda-y-validaci-n {
+    color: #457b9d;
+    font-size: 12px;
+}
+
+.rutina-del-hogar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Seguridad del jardín */
+.seguridad-del-jard-n {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #fcfcfc;
+    border: 1px solid rgba(69, 123, 157, 0.18);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.pregunta3 {
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.opci-n3 {
+    background: #eef4f8;
+    border: 1px solid #457b9d;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.opci-n3 .checkbox-input {
+    width: 18px;
+    height: 18px;
+    accent-color: #457b9d;
+}
+
+.descripci-n3 {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+/* Nota Informativa */
+.nota-informativa {
+    background: #eef4f8;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.nota-informativa img {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.contenido3 {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.descripci-n4 {
+    color: #457b9d;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Navegación y Botones del Formulario */
+.navegaci-n-del-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 8px;
+}
+
+.separador {
+    height: 1px;
+    background: rgba(69, 123, 157, 0.15);
+    width: 100%;
+}
+
+.acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.bot-n {
+    background: #f8f9fa;
+    border: 1px solid rgba(69, 123, 157, 0.25);
+    border-radius: 12px;
+    padding: 0 20px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1d3557;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bot-n:hover {
+    background: #eef2f5;
+    border-color: #457b9d;
+}
+
+.bot-n2 {
+    background: #f4a261;
+    border-radius: 12px;
+    padding: 0 24px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #1d3557;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(244, 162, 97, 0.3);
+}
+
+.bot-n2:hover {
+    background: #e76f51;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(231, 111, 81, 0.4);
+}
+
+.bot-n2:hover img {
+    filter: brightness(0) invert(1);
+    transform: translateX(3px);
+}
+
+.arrow-right {
+    transition: transform 0.2s ease;
+}
+
+.salir {
+    text-align: center;
+}
+
+.cancelar {
+    color: #6c757d;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.cancelar:hover {
+    color: #1d3557;
+}
+
+/* --------------------------------------------------------------------------
+   Resumen Lateral de Adopción
+   -------------------------------------------------------------------------- */
+.resumen-de-adopci-n {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(69, 123, 157, 0.2);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(69, 123, 157, 0.06);
+    position: sticky;
+    top: 116px;
+}
+
+.sobre-tu-postulaci-n {
+    color: #457b9d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.retrato-de-luna {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.identidad2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nombre2 {
+    color: #1d3557;
+    font-family: "Lora", Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.etiqueta-de-estado {
+    background: #f0f7f4;
+    border-radius: 12px;
+    padding: 4px 10px;
+}
+
+.etiqueta5 {
+    color: #2b7a4b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.caracter-sticas {
+    color: #457b9d;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.refugio {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.compromiso {
+    color: #4a5568;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.acompa-amiento {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #457b9d;
+    font-size: 13px;
+    font-weight: 600;
+    padding-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Pie de Página
+   -------------------------------------------------------------------------- */
+.pie-de-p-gina {
+    background: #1d3557;
+    color: #f8f9fa;
+    padding: 48px 80px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: auto;
+}
+
+.informaci-n {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.prop-sito {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.marca2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.lema {
+    font-size: 14px;
+    color: rgba(248, 249, 250, 0.75);
+}
+
+.contacto a {
+    color: #f4a261;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.contacto a:hover {
+    text-decoration: underline;
+}
+
+.separador2 {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    width: 100%;
+}
+
+.legal {
+    text-align: center;
+    color: rgba(248, 249, 250, 0.6);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (3 PANTALLAS: Desktop, Tablet y Móvil)
+   ========================================================================== */
+
+/* TABLET (768px a 1024px) */
+@media screen and (max-width: 1024px) {
+    .cabecera {
+        padding: 0 32px;
+        height: 80px;
+    }
+
+    .postulaci-n {
+        padding: 24px 32px 48px;
+        gap: 28px;
+    }
+
+    .contenido {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .resumen-de-adopci-n {
+        position: static;
+    }
+
+    .pie-de-p-gina {
+        padding: 40px 32px 24px;
+    }
+}
+
+/* CELULAR NORMALITO / MOBILE (menor a 768px) */
+@media screen and (max-width: 768px) {
+    .cabecera {
+        padding: 12px 16px;
+        height: auto;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .seguridad {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .postulaci-n {
+        padding: 20px 16px 36px;
+        gap: 20px;
+    }
+
+    .t-tulo {
+        font-size: 26px;
+    }
+
+    .progreso-de-postulaci-n {
+        padding: 16px;
+    }
+
+    .etapas {
+        gap: 12px;
+    }
+
+    .etiqueta,
+    .etiqueta2 {
+        display: none;
+    }
+
+    .descripci-n2 {
+        justify-content: center;
+    }
+
+    .contenido {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .formulario {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .tipos-de-vivienda,
+    .r-gimen-de-vivienda,
+    .rutina-del-hogar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .acciones {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .bot-n,
+    .bot-n2 {
+        width: 100%;
+    }
+
+    .resumen-de-adopci-n {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .pie-de-p-gina {
+        padding: 32px 16px 20px;
+    }
+
+    .informaci-n {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
