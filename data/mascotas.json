@@ -1,0 +1,244 @@
+[
+  {
+    "id": "luna",
+    "nombre": "Luna",
+    "especie": "perro",
+    "sexo": "Hembra",
+    "edad": "3 años",
+    "edadCategoria": "adulto",
+    "tamano": "mediano",
+    "compatibilidad": ["ninos", "perros"],
+    "etiquetaCompatibilidad": "Convive con niños",
+    "refugio": "Refugio Los Olivos · Río Grande",
+    "personalidad": "Tranquila, cariñosa y fan de los paseos protegidos.",
+    "foto": "Assets/luna_oficial_0.png",
+    "fotosGaleria": [
+      "Assets/luna_oficial_0.png",
+      "Assets/luna_oficial_1.png",
+      "Assets/luna_oficial_2.png",
+      "Assets/luna_oficial_3.png"
+    ],
+    "codigo": "BH-0241",
+    "peso": "18 kg",
+    "raza": "Mestiza fueguina",
+    "historia": "Luna llegó a Los Olivos en septiembre de 2025 tras ser rescatada durante una helada invernal en la zona del Cono de Sombra, cerca de la costa de Río Grande. Había pasado días soportando el viento y las temperaturas bajo cero, buscando refugio en un galpón abandonado. Al principio observaba todo tímida y con miedo desde su cucha calefaccionada; pero con la paciencia, abrigo y cariño del equipo, volvió a confiar plenamente. Hoy nos recibe moviendo la cola y corriendo alegre por el predio. Es una perrita noble, sensible y leal que necesita una familia fueguina que la proteja del frío y la integre al calor del hogar.",
+    "requisitos": [
+      {
+        "titulo": "Familia presente",
+        "descripcion": "Paseos diarios con abrigo adecuado para el invierno y adaptación gradual al clima interior de la casa.",
+        "icono": "icons/users0.svg"
+      },
+      {
+        "titulo": "Un espacio seguro",
+        "descripcion": "Patio con cerramiento seguro de al menos 1,5 m resistente al viento patagónico, sin escapes a la calle y con resguardo térmico techado.",
+        "icono": "icons/house0.svg"
+      },
+      {
+        "titulo": "Convivencia acompañada",
+        "descripcion": "Compatible con niños y perros tranquilos. Con gatos, pendiente de valoración.",
+        "icono": "icons/heart-handshake0.svg"
+      }
+    ],
+    "salud": {
+      "vacunas": "Vacunación al día (séxtuple y antirrábica)",
+      "castrado": "Castrada (intervención y recuperación completas)",
+      "chip": "Desparasitada y con microchip registrado",
+      "nota": "Sin medicación actual. Historial clínico disponible para la familia adoptante."
+    }
+  },
+  {
+    "id": "simon",
+    "nombre": "Simón",
+    "especie": "gato",
+    "sexo": "Macho",
+    "edad": "2 años",
+    "edadCategoria": "joven",
+    "tamano": "pequeno",
+    "compatibilidad": ["gatos"],
+    "etiquetaCompatibilidad": "Convive con gatos",
+    "refugio": "Patitas Fueguinas · Río Grande",
+    "personalidad": "Un compañero curioso que busca un sofá calefaccionado a tu lado.",
+    "foto": "Assets/simon.png",
+    "fotosGaleria": [
+      "Assets/simon.png"
+    ],
+    "codigo": "BH-0242",
+    "peso": "4 kg",
+    "raza": "Común europeo",
+    "historia": "Simón fue rescatado de un patio industrial en la zona de Chacra XIII donde buscaba calor cerca de los motores. Es un gato dulce, ronroneador por naturaleza y sumamente limpio. Se adapta rápido a departamentos o casas con ventanas protegidas.",
+    "requisitos": [
+      {
+        "titulo": "Hogar interior",
+        "descripcion": "Vida exclusivamente dentro del hogar para protegerlo de las bajas temperaturas y de los perros del barrio.",
+        "icono": "icons/house0.svg"
+      },
+      {
+        "titulo": "Ambiente tranquilo",
+        "descripcion": "Disfruta de la compañía serena y rincones con luz solar o mantas térmicas.",
+        "icono": "icons/heart-handshake0.svg"
+      }
+    ],
+    "salud": {
+      "vacunas": "Triple felina y antirrábica al día",
+      "castrado": "Castrado",
+      "chip": "Con microchip",
+      "nota": "Test de VIF y ViLeF negativo."
+    }
+  },
+  {
+    "id": "bruno",
+    "nombre": "Bruno",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "5 años",
+    "edadCategoria": "adulto",
+    "tamano": "grande",
+    "compatibilidad": ["perros"],
+    "etiquetaCompatibilidad": "Convive con perros",
+    "refugio": "Hogar del Viento · Tolhuin",
+    "personalidad": "Leal, sereno y protector. Su plan favorito es descansar a tus pies.",
+    "foto": "Assets/bruno.png",
+    "fotosGaleria": [
+      "Assets/bruno.png"
+    ],
+    "codigo": "BH-0243",
+    "peso": "28 kg",
+    "raza": "Mestizo boyero",
+    "historia": "Bruno creció en una chacra en las afueras de Tolhuin. Su dueño anterior se mudó al norte y lo confió al refugio. Es un perro equilibrado, acostumbrado al frío y a convivir en manada. Camina muy bien con correa.",
+    "requisitos": [
+      {
+        "titulo": "Patio amplio",
+        "descripcion": "Necesita espacio para moverse y cerco perimetral sólido.",
+        "icono": "icons/house0.svg"
+      },
+      {
+        "titulo": "Paseos diarios",
+        "descripcion": "Paseos en senderos o costa para mantenerse en forma.",
+        "icono": "icons/users0.svg"
+      }
+    ],
+    "salud": {
+      "vacunas": "Plan sanitario completo",
+      "castrado": "Castrado",
+      "chip": "Microchip implantado",
+      "nota": "Articulaciones sanas y excelente contextura física."
+    }
+  },
+  {
+    "id": "nala",
+    "nombre": "Nala",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "1 año",
+    "edadCategoria": "joven",
+    "tamano": "pequeno",
+    "compatibilidad": ["gatos"],
+    "etiquetaCompatibilidad": "Convive con gatos",
+    "refugio": "Refugio del Estrecho · Río Grande",
+    "personalidad": "Juguetona, dulce y siempre atenta a cualquier movimiento.",
+    "foto": "Assets/nala.png",
+    "fotosGaleria": [
+      "Assets/nala.png"
+    ],
+    "codigo": "BH-0244",
+    "peso": "3.2 kg",
+    "raza": "Mestiza tricolor",
+    "historia": "Nala fue encontrada como cachorrita dentro de una caja en el barrio Danés. Creció en una casa de tránsito y hoy está lista para alegrar un hogar definitivo.",
+    "requisitos": [
+      {
+        "titulo": "Ventanas con mosquitero/red",
+        "descripcion": "Es muy ágil y curiosa, por lo que las aberturas deben estar seguras.",
+        "icono": "icons/house0.svg"
+      },
+      {
+        "titulo": "Juguetes y rascador",
+        "descripcion": "Canaliza su energía jugando con plumas y pelotas de tela.",
+        "icono": "icons/heart-handshake0.svg"
+      }
+    ],
+    "salud": {
+      "vacunas": "Vacunas al día",
+      "castrado": "Esterilizada",
+      "chip": "Con microchip",
+      "nota": "Desparasitación interna y externa reciente."
+    }
+  },
+  {
+    "id": "toby",
+    "nombre": "Toby",
+    "especie": "perro",
+    "sexo": "Macho",
+    "edad": "8 meses",
+    "edadCategoria": "cachorro",
+    "tamano": "mediano",
+    "compatibilidad": ["ninos", "perros"],
+    "etiquetaCompatibilidad": "Convive con niños",
+    "refugio": "Rescataditos de la Margen Sur · Río Grande",
+    "personalidad": "Pura energía, curiosidad y afecto para una familia activa.",
+    "foto": "Assets/toby.png",
+    "fotosGaleria": [
+      "Assets/toby.png"
+    ],
+    "codigo": "BH-0245",
+    "peso": "14 kg (en crecimiento)",
+    "raza": "Cachorro mestizo",
+    "historia": "Toby fue rescatado junto a sus hermanitos en la zona de la Margen Sur. Es juguetón, aprende órdenes básicas con facilidad y adora el juego con niños.",
+    "requisitos": [
+      {
+        "titulo": "Tiempo y paciencia",
+        "descripcion": "Por su edad, requiere continuar con pautas de conducta y control de necesidades.",
+        "icono": "icons/users0.svg"
+      },
+      {
+        "titulo": "Vida compartida",
+        "descripcion": "No tolera la soledad prolongada; ideal para hogares con compañía frecuente.",
+        "icono": "icons/heart-handshake0.svg"
+      }
+    ],
+    "salud": {
+      "vacunas": "Plan de cachorros completo",
+      "castrado": "Castrado",
+      "chip": "Microchip colocado",
+      "nota": "Cachorro sano, desparasitado y con control de peso mensual."
+    }
+  },
+  {
+    "id": "mora",
+    "nombre": "Mora",
+    "especie": "gato",
+    "sexo": "Hembra",
+    "edad": "7 años",
+    "edadCategoria": "senior",
+    "tamano": "pequeno",
+    "compatibilidad": [],
+    "etiquetaCompatibilidad": "Hogar tranquilo",
+    "refugio": "Refugio San Roque · Ushuaia",
+    "personalidad": "La calma hecha gata. Disfruta de los pequeños mimos y las siestas.",
+    "foto": "Assets/mora.png",
+    "fotosGaleria": [
+      "Assets/mora.png"
+    ],
+    "codigo": "BH-0246",
+    "peso": "3.8 kg",
+    "raza": "Pelaje negro común",
+    "historia": "Mora perteneció a una abuela que debió internarse en un centro de cuidados. Es una gata madura, sumamente respetuosa y dulce que solo busca un rincón tibio y cariños sinceros.",
+    "requisitos": [
+      {
+        "titulo": "Sin perros hiperactivos",
+        "descripcion": "Prefiere la tranquilidad absoluta o convivir con adultos mayores.",
+        "icono": "icons/house0.svg"
+      },
+      {
+        "titulo": "Espacio cálido",
+        "descripcion": "Adora dormir junto a radiadores o mantas de polar.",
+        "icono": "icons/heart-handshake0.svg"
+      }
+    ],
+    "salud": {
+      "vacunas": "Vacunación anual completa",
+      "castrado": "Castrada",
+      "chip": "Microchip activo",
+      "nota": "Chequeo renal y dental perfecto para su edad."
+    }
+  }
+]

@@ -159,7 +159,7 @@
                     <div class="campo-de-formulario">
                         <label for="input-direccion" class="etiqueta3">Dirección del hogar *</label>
                         <div class="entrada">
-                            <input type="text" id="input-direccion" name="direccion" class="valor-input" value="Av. San Martín 680 (B° Chacra II) · Río Grande" required />
+                            <input type="text" id="input-direccion" name="direccion" class="valor-input" placeholder="Ej: Av. San Martín 680 (B° Chacra II)" autocomplete="off" required />
                         </div>
                         <span class="ayuda-y-validaci-n">
                             Solo se utiliza para la valoración de la adopción.
@@ -171,13 +171,13 @@
                         <div class="campo-de-formulario2">
                             <label for="input-habitantes" class="etiqueta3">¿Quiénes viven en casa? *</label>
                             <div class="entrada">
-                                <input type="text" id="input-habitantes" name="habitantes" class="valor-input" value="2 adultos · Sin niños" required />
+                                <input type="text" id="input-habitantes" name="habitantes" class="valor-input" placeholder="Ej: 2 adultos, sin niños" autocomplete="off" required />
                             </div>
                         </div>
                         <div class="campo-de-formulario2">
                             <label for="input-tiempo" class="etiqueta3">Tiempo sola al día *</label>
                             <div class="entrada">
-                                <input type="text" id="input-tiempo" name="tiempo_sola" class="valor-input" value="4 horas" required />
+                                <input type="text" id="input-tiempo" name="tiempo_sola" class="valor-input" placeholder="Ej: 4 horas" autocomplete="off" required />
                             </div>
                             <span class="ayuda-y-validaci-n">Pensando en un día habitual.</span>
                         </div>
@@ -200,7 +200,7 @@
                         <div class="campo-de-formulario">
                             <label for="input-altura" class="etiqueta3">Altura del cerramiento *</label>
                             <div class="entrada2">
-                                <input type="text" id="input-altura" name="altura_cerramiento" class="valor-input" value="1,8 m" required />
+                                <input type="text" id="input-altura" name="altura_cerramiento" class="valor-input" placeholder="Ej: 1,8 m" autocomplete="off" required />
                                 <img class="circle-check4" src="icons/circle-check3.svg" alt="Válido" width="18" height="18" />
                             </div>
                             <span class="ayuda-y-validaci-n">
@@ -286,6 +286,7 @@
             </div>
         </footer>
     </div>
+    <script src="js/postulacion.js"></script>
 </body>
 
 </html>

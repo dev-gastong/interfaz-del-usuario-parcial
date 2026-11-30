@@ -412,6 +412,15 @@ fieldset {
     font-size: 14px;
     line-height: 1.6;
     resize: vertical;
+    cursor: text;
+    pointer-events: auto;
+    user-select: text;
+}
+
+.valor-textarea::placeholder {
+    color: #8da4b4;
+    font-weight: 400;
+    opacity: 0.85;
 }
 
 .ayuda-y-validaci-n {

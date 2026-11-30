@@ -406,6 +406,15 @@ fieldset {
     color: #1d3557;
     font-size: 15px;
     font-weight: 500;
+    cursor: text;
+    pointer-events: auto;
+    user-select: text;
+}
+
+.valor-input::placeholder {
+    color: #8da4b4;
+    font-weight: 400;
+    opacity: 0.85;
 }
 
 .entrada2 img {

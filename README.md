@@ -107,13 +107,75 @@ parcial interfaz/
 │   ├── vivienda.css
 │   ├── experiencia_y_revision.css
 │   └── confirmacion.css
+├── data/                          # Fuente de datos estructurada
+│   └── mascotas.json              # Base de datos JSON de las mascotas y refugios fueguinos
 ├── icons/                         # Íconos vectoriales SVG limpios y centralizados
+├── js/                            # Lógica dinámica en JavaScript Vanilla
+│   ├── galeria.js                 # Render dinámico del catálogo, filtrado reactivo y ordenamiento
+│   ├── ficha.js                   # Carga por URL (?id=...) y carrusel interactivo de fotos
+│   └── postulacion.js             # Wizard multi-paso, persistencia en sessionStorage y comprobante
+├── index.html                     # Acceso directo y compatibilidad con GitHub Pages
 ├── galeria.html                   # Vista principal: Galería interactiva con filtros
 ├── ficha_luna.html                # Vista individual: Historia y estado sanitario
 ├── datos_personales.html          # Formulario Etapa 1
 ├── vivienda.html                  # Formulario Etapa 2
-├── experiencia_y_revision.html    # Formulario Etapa 3 y Revisión
+├── experiencia_y_revision.html    # Formulario Etapa 3 y Revisión en Vivo
 ├── confirmacion.html              # Confirmación de envío y comprobante imprimible
 └── README.md                      # Instrucciones de ejecución y navegación
+
+---
+
+## 5. Dinamismo con JavaScript y Arquitectura JSON
+
+### Almacenamiento y Estructura de Datos (`data/mascotas.json`)
+La información de las mascotas ya no está hardcodeada en el HTML. Se centraliza en un archivo JSON que simula la respuesta de una API de refugios:
+- Cada objeto contiene: `id`, `nombre`, `especie`, `sexo`, `edad`, `edadRango`, `tamano`, `compatibilidad`, `refugio`, `personalidad`, `foto`, `fotosGaleria`, `historia` y `requisitos`.
+- **Compatibilidad Offline / CORS:** Para permitir que el proyecto funcione tanto bajo servidores web (`http://`, GitHub Pages) como directamente abriéndolo con doble clic (`file:///`), los scripts implementan un sistema resiliente con *fallback* automático.
+
+### Persistencia del Formulario Wizard (`sessionStorage`)
+Los 3 pasos del formulario se comunican dinámicamente utilizando la API nativa `window.sessionStorage`:
+1. **`mascota_postulacion`:** Guarda la mascota que el usuario decidió adoptar. Las tarjetas laterales de los pasos 1, 2 y 3, así como el comprobante final, se adaptan a ella.
+2. **`postulacion_paso1`:** Guarda nombre, apellido, correo, teléfono, fecha de nacimiento y ciudad. Si el usuario vuelve hacia atrás, sus datos se conservan.
+3. **`postulacion_paso2`:** Guarda tipo de vivienda, tenencia, dirección, convivientes, tiempo a solas y seguridad del patio.
+4. **`experiencia_y_revision.html`:** Lee los datos reales tipeados por el usuario y los inyecta en tiempo real en las tarjetas de revisión antes de enviar.
+5. **`confirmacion.html`:** Genera un número de solicitud único (`BH-2026-XXXX`), muestra la fecha exacta actual y agradece de forma personalizada al solicitante con su nombre y correo.
+
+---
+
+## 6. Publicación en GitHub Pages (Paso a Paso)
+
+Para que el proyecto esté online y accesible públicamente desde cualquier dispositivo:
+
+1. **Crear el repositorio en GitHub:**
+   - Inicia sesión en [GitHub](https://github.com).
+   - Haz clic en el botón **New** (Nuevo repositorio).
+   - Nómbralo (por ejemplo: `portal-adopcion-buen-hogar`).
+   - Elige visibilidad **Public** y deja desmarcadas las opciones de README y .gitignore.
+   - Haz clic en **Create repository**.
+
+2. **Subir los archivos desde tu terminal:**
+   ```bash
+   cd "C:\Users\govin\Desktop\parcial interfaz"
+   git init
+   git add .
+   git commit -m "Examen Final: Formularios interactivos, JS dinamico, JSON y ambientacion Tierra del Fuego"
+   git branch -M main
+   git remote add origin https://github.com/TU_USUARIO/portal-adopcion-buen-hogar.git
+   git push -u origin main
+   ```
+
+3. **Activar GitHub Pages:**
+   - En tu repositorio de GitHub, entra en la pestaña **Settings** (Configuración).
+   - En el menú lateral izquierdo, haz clic en **Pages**.
+   - En **Build and deployment > Source**, selecciona **Deploy from a branch**.
+   - En **Branch**, elige la rama `main` y la carpeta `/ (root)`.
+   - Haz clic en **Save**.
+
+4. **Acceder a la URL pública:**
+   - Espera aproximadamente 1 a 2 minutos.
+   - Refresca la página de Settings > Pages; verás un mensaje con tu enlace público:
+     `https://TU_USUARIO.github.io/portal-adopcion-buen-hogar/`
+   - Al ingresar, el archivo `index.html` redirigirá automáticamente a la galería con todas las imágenes, filtros y formularios funcionando al 100%.
+
 ```
 
