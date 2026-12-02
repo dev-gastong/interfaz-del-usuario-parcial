@@ -13,10 +13,7 @@
     "personalidad": "Tranquila, cariñosa y fan de los paseos protegidos.",
     "foto": "Assets/luna_oficial_0.png",
     "fotosGaleria": [
-      "Assets/luna_oficial_0.png",
-      "Assets/luna_oficial_1.png",
-      "Assets/luna_oficial_2.png",
-      "Assets/luna_oficial_3.png"
+      "Assets/luna_oficial_0.png"
     ],
     "codigo": "BH-0241",
     "peso": "18 kg",
@@ -166,12 +163,12 @@
   {
     "id": "toby",
     "nombre": "Toby",
-    "especie": "perro",
+    "especie": "gato",
     "sexo": "Macho",
     "edad": "8 meses",
     "edadCategoria": "cachorro",
-    "tamano": "mediano",
-    "compatibilidad": ["ninos", "perros"],
+    "tamano": "pequeno",
+    "compatibilidad": ["ninos", "gatos"],
     "etiquetaCompatibilidad": "Convive con niños",
     "refugio": "Rescataditos de la Margen Sur · Río Grande",
     "personalidad": "Pura energía, curiosidad y afecto para una familia activa.",
@@ -180,13 +177,13 @@
       "Assets/toby.png"
     ],
     "codigo": "BH-0245",
-    "peso": "14 kg (en crecimiento)",
-    "raza": "Cachorro mestizo",
-    "historia": "Toby fue rescatado junto a sus hermanitos en la zona de la Margen Sur. Es juguetón, aprende órdenes básicas con facilidad y adora el juego con niños.",
+    "peso": "3.1 kg (en crecimiento)",
+    "raza": "Gatito mestizo",
+    "historia": "Toby fue rescatado junto a sus hermanitos en la zona de la Margen Sur. Es un gatito juguetón, curioso y muy mimoso que adora jugar con niños y explorar cada rincón de la casa.",
     "requisitos": [
       {
-        "titulo": "Tiempo y paciencia",
-        "descripcion": "Por su edad, requiere continuar con pautas de conducta y control de necesidades.",
+        "titulo": "Tiempo y juego",
+        "descripcion": "Por su edad, necesita momentos diarios de juego con plumeros y rascadores.",
         "icono": "icons/users0.svg"
       },
       {
@@ -196,10 +193,10 @@
       }
     ],
     "salud": {
-      "vacunas": "Plan de cachorros completo",
+      "vacunas": "Plan de gatitos completo",
       "castrado": "Castrado",
       "chip": "Microchip colocado",
-      "nota": "Cachorro sano, desparasitado y con control de peso mensual."
+      "nota": "Gatito sano, desparasitado y con control de peso mensual."
     }
   },
   {

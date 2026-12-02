@@ -134,6 +134,9 @@ function inicializarPaso1(mascota) {
             if (data.telefono) document.getElementById("input-telefono").value = data.telefono;
             if (data.nacimiento) document.getElementById("input-nacimiento").value = data.nacimiento;
             if (data.ciudad) document.getElementById("input-ciudad").value = data.ciudad;
+            if (data.codigo_postal && document.getElementById("input-cp")) {
+                document.getElementById("input-cp").value = data.codigo_postal;
+            }
         } catch (e) {
             console.error("Error al cargar datos previos de paso 1", e);
         }
@@ -148,7 +151,8 @@ function inicializarPaso1(mascota) {
             email: document.getElementById("input-email")?.value.trim() || "",
             telefono: document.getElementById("input-telefono")?.value.trim() || "",
             nacimiento: document.getElementById("input-nacimiento")?.value.trim() || "",
-            ciudad: document.getElementById("input-ciudad")?.value.trim() || ""
+            ciudad: document.getElementById("input-ciudad")?.value.trim() || "",
+            codigo_postal: document.getElementById("input-cp")?.value.trim() || ""
         };
 
         // Guardar en sessionStorage
@@ -193,7 +197,6 @@ function inicializarPaso2(mascota) {
             if (data.direccion) document.getElementById("input-direccion").value = data.direccion;
             if (data.habitantes) document.getElementById("input-habitantes").value = data.habitantes;
             if (data.tiempo_sola) document.getElementById("input-tiempo").value = data.tiempo_sola;
-            if (data.altura_cerramiento) document.getElementById("input-altura").value = data.altura_cerramiento;
             if (data.jardin_cerrado !== undefined) {
                 const checkJardin = form.querySelector('input[name="jardin_cerrado"]');
                 if (checkJardin) checkJardin.checked = Boolean(data.jardin_cerrado);
@@ -216,8 +219,7 @@ function inicializarPaso2(mascota) {
             direccion: document.getElementById("input-direccion")?.value.trim() || "",
             habitantes: document.getElementById("input-habitantes")?.value.trim() || "",
             tiempo_sola: document.getElementById("input-tiempo")?.value.trim() || "",
-            jardin_cerrado: checkJardin ? checkJardin.checked : true,
-            altura_cerramiento: document.getElementById("input-altura")?.value.trim() || ""
+            jardin_cerrado: checkJardin ? checkJardin.checked : true
         };
 
         sessionStorage.setItem("postulacion_paso2", JSON.stringify(dataPaso2));
@@ -267,6 +269,35 @@ function inicializarPaso3(mascota) {
         }
     }
 
+    // 2b. Actualización en vivo del resumen "03 · Tu experiencia"
+    const actualizarResumenPaso3 = () => {
+        const elTipo = document.getElementById("resumen-exp-tipo");
+        const elDetalle = document.getElementById("resumen-exp-detalle");
+        const elMascota = document.getElementById("resumen-exp-mascota");
+
+        const expChecked = form.querySelector('input[name="experiencia"]:checked')?.value || "si";
+        const otrosChecked = form.querySelector('input[name="otros_animales"]:checked')?.value || "no";
+        const detalleTexto = document.getElementById("input-detalle")?.value.trim() || "";
+
+        if (elTipo) {
+            const textoExp = expChecked === "primera_vez" ? "Sería la primera vez" : "Sí, tengo experiencia";
+            const textoOtros = otrosChecked === "si" ? "Con otros animales en casa" : "Sin otros animales en casa";
+            elTipo.textContent = `${textoExp} · ${textoOtros}`;
+        }
+        if (elDetalle) {
+            elDetalle.textContent = detalleTexto || "Todavía no escribiste el detalle de tu experiencia.";
+        }
+        if (elMascota) {
+            elMascota.textContent = `Solicitud para ${mascota.nombre} · ${mascota.codigo || "BH-0241"}`;
+        }
+    };
+
+    actualizarResumenPaso3();
+    document.getElementById("input-detalle")?.addEventListener("input", actualizarResumenPaso3);
+    form.querySelectorAll('input[name="experiencia"], input[name="otros_animales"]').forEach(radio => {
+        radio.addEventListener("change", actualizarResumenPaso3);
+    });
+
     // 3. Al enviar la postulación final
     form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -314,14 +345,19 @@ function cargarResumenPaso1() {
 
         const parrafos = seccion1.querySelectorAll(".dato");
         if (parrafos.length >= 3) {
+            let fechaFormateada = p1.nacimiento || "Fecha no indicada";
+            if (p1.nacimiento && /^\d{4}-\d{2}-\d{2}$/.test(p1.nacimiento)) {
+                const [anio, mes, dia] = p1.nacimiento.split("-");
+                fechaFormateada = `${dia}/${mes}/${anio}`;
+            }
             if (p1.nombre || p1.apellidos) {
-                parrafos[0].textContent = `${p1.nombre} ${p1.apellidos} · ${p1.nacimiento || 'Fecha no indicada'}`;
+                parrafos[0].textContent = `${p1.nombre} ${p1.apellidos} · ${fechaFormateada}`;
             }
             if (p1.email || p1.telefono) {
                 parrafos[1].textContent = `${p1.email} · ${p1.telefono}`;
             }
-            if (p1.ciudad) {
-                parrafos[2].textContent = p1.ciudad;
+            if (p1.ciudad || p1.codigo_postal) {
+                parrafos[2].textContent = [p1.ciudad, p1.codigo_postal].filter(Boolean).join(" · CP ");
             }
         }
     } catch (e) {
@@ -360,7 +396,7 @@ function cargarResumenPaso2() {
             }
 
             if (p2.jardin_cerrado) {
-                parrafos[3].textContent = `Jardín cerrado y protegido del viento (altura: ${p2.altura_cerramiento || '1,8 m'})`;
+                parrafos[3].textContent = "Patio/terreno cerrado y protegido del viento";
             } else {
                 parrafos[3].textContent = "Sin patio cerrado o cerramiento exterior";
             }

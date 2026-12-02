@@ -148,7 +148,7 @@ function getMascotasFallback() {
             edadRango: "adulto", tamano: "mediano", compatibilidad: ["ninos", "perros"],
             etiquetaCompatibilidad: "Convive con niños", refugio: "Refugio Los Olivos · Río Grande, Tierra del Fuego",
             personalidad: "Tranquila, cariñosa y fan de los paseos protegidos.", foto: "Assets/luna_oficial_0.png",
-            fotosGaleria: ["Assets/luna_oficial_0.png", "Assets/luna_oficial_1.png", "Assets/luna_oficial_2.png", "Assets/luna_oficial_3.png"],
+            fotosGaleria: ["Assets/luna_oficial_0.png"],
             codigo: "BH-0241", peso: "18 kg", raza: "Mestiza fueguina",
             historia: "Luna llegó a Los Olivos en septiembre de 2025 tras ser rescatada durante una helada invernal en la zona del Cono de Sombra, cerca de la costa de Río Grande. Había pasado días soportando el viento y las temperaturas bajo cero, buscando refugio en un galpón abandonado. Al principio observaba todo tímida y con miedo desde su cucha calefaccionada; pero con la paciencia, abrigo y cariño del equipo, volvió a confiar plenamente. Hoy nos recibe moviendo la cola y corriendo alegre por el predio. Es una perrita noble, sensible y leal que necesita una familia fueguina que la proteja del frío y la integre al calor del hogar."
         },
@@ -177,12 +177,12 @@ function getMascotasFallback() {
             historia: "Nala fue encontrada como cachorrita dentro de una caja en el barrio Danés. Creció en una casa de tránsito y hoy está lista para alegrar un hogar definitivo."
         },
         {
-            id: "toby", nombre: "Toby", especie: "perro", sexo: "Macho", edad: "8 meses",
-            edadRango: "cachorro", tamano: "mediano", compatibilidad: ["ninos", "perros"],
+            id: "toby", nombre: "Toby", especie: "gato", sexo: "Macho", edad: "8 meses",
+            edadRango: "cachorro", tamano: "pequeno", compatibilidad: ["ninos", "gatos"],
             etiquetaCompatibilidad: "Convive con niños", refugio: "Rescataditos de la Margen Sur · Río Grande",
             personalidad: "Pura energía, curiosidad y afecto para una familia activa.", foto: "Assets/toby.png",
-            fotosGaleria: ["Assets/toby.png"], codigo: "BH-0245", peso: "14 kg", raza: "Cachorro mestizo",
-            historia: "Toby fue rescatado junto a sus hermanitos en la zona de la Margen Sur. Es juguetón, aprende órdenes básicas con facilidad y adora el juego con niños."
+            fotosGaleria: ["Assets/toby.png"], codigo: "BH-0245", peso: "3.1 kg", raza: "Gatito mestizo",
+            historia: "Toby fue rescatado junto a sus hermanitos en la zona de la Margen Sur. Es un gatito juguetón, curioso y muy mimoso que adora jugar con niños y explorar cada rincón de la casa."
         },
         {
             id: "mora", nombre: "Mora", especie: "gato", sexo: "Hembra", edad: "7 años",

@@ -263,8 +263,8 @@ function getMascotasFallback() {
             personalidad: "Juguetona, dulce y siempre atenta a cualquier movimiento.", foto: "Assets/nala.png"
         },
         {
-            id: "toby", nombre: "Toby", especie: "perro", sexo: "Macho", edad: "8 meses",
-            edadRango: "cachorro", tamano: "mediano", compatibilidad: ["ninos", "perros"],
+            id: "toby", nombre: "Toby", especie: "gato", sexo: "Macho", edad: "8 meses",
+            edadRango: "cachorro", tamano: "pequeno", compatibilidad: ["ninos", "gatos"],
             etiquetaCompatibilidad: "Convive con niños", refugio: "Rescataditos de la Margen Sur · Río Grande",
             personalidad: "Pura energía, curiosidad y afecto para una familia activa.", foto: "Assets/toby.png"
         },

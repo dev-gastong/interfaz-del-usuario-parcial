@@ -126,14 +126,23 @@
                             <div class="campo-de-formulario">
                                 <label for="input-nacimiento" class="etiqueta3">Fecha de nacimiento *</label>
                                 <div class="entrada">
-                                    <input type="text" id="input-nacimiento" name="nacimiento" class="valor-input" placeholder="DD / MM / AAAA" autocomplete="off" required />
+                                    <input type="date" id="input-nacimiento" name="nacimiento" class="valor-input" autocomplete="off" required />
                                 </div>
                                 <span class="ayuda-y-validaci-n">Debes ser mayor de 18 años.</span>
                             </div>
+                        </div>
+
+                        <div class="datos-personales">
                             <div class="campo-de-formulario">
-                                <label for="input-ciudad" class="etiqueta3">Ciudad y código postal *</label>
+                                <label for="input-ciudad" class="etiqueta3">Ciudad *</label>
                                 <div class="entrada">
-                                    <input type="text" id="input-ciudad" name="ciudad" class="valor-input" placeholder="Ej: Río Grande · 9420 (Tierra del Fuego)" autocomplete="off" required />
+                                    <input type="text" id="input-ciudad" name="ciudad" class="valor-input" placeholder="Ej: Río Grande (Tierra del Fuego)" autocomplete="off" required />
+                                </div>
+                            </div>
+                            <div class="campo-de-formulario">
+                                <label for="input-cp" class="etiqueta3">Código postal *</label>
+                                <div class="entrada">
+                                    <input type="text" id="input-cp" name="codigo_postal" class="valor-input" placeholder="Ej: 9420" autocomplete="off" required />
                                 </div>
                             </div>
                         </div>
