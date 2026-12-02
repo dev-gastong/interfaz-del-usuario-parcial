@@ -428,6 +428,20 @@ fieldset {
     font-size: 12px;
 }
 
+.entrada.campo-invalido,
+.entrada2.campo-invalido {
+    border-color: #e63946;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.14);
+    background: #fff8f8;
+}
+
+.mensaje-error {
+    color: #c1121f;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
 .rutina-del-hogar {
     display: grid;
     grid-template-columns: 1fr 1fr;

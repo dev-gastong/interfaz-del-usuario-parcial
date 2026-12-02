@@ -122,6 +122,16 @@ function inicializarPaso1(mascota) {
 
     const form = document.querySelector("form");
     if (!form) return;
+    form.noValidate = true;
+
+    // Establecer fecha máxima (hoy - 18 años) en el picker de fecha
+    const inputNac = document.getElementById("input-nacimiento");
+    if (inputNac) {
+        const hoy = new Date();
+        const maxFecha = new Date(hoy.getFullYear() - 18, hoy.getMonth(), hoy.getDate());
+        inputNac.max = maxFecha.toISOString().split("T")[0];
+        inputNac.min = "1900-01-01";
+    }
 
     // Recuperar datos previos de sessionStorage si existen
     const guardado = sessionStorage.getItem("postulacion_paso1");
@@ -142,8 +152,68 @@ function inicializarPaso1(mascota) {
         }
     }
 
+    const reglasPaso1 = [
+        {
+            id: "input-nombre",
+            validar: v => /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s'-]{2,60}$/.test(v) ? "" : "Ingresá un nombre válido (solo letras, mínimo 2 caracteres)."
+        },
+        {
+            id: "input-apellidos",
+            validar: v => /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s'-]{2,60}$/.test(v) ? "" : "Ingresá un apellido válido (solo letras, mínimo 2 caracteres)."
+        },
+        {
+            id: "input-email",
+            validar: v => /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(v) ? "" : "Ingresá un correo electrónico válido (ej: nombre@dominio.com)."
+        },
+        {
+            id: "input-telefono",
+            validar: v => {
+                if (!/^[+\d\s()-]+$/.test(v)) return "El teléfono solo puede contener números, espacios, +, - o paréntesis.";
+                const digitos = v.replace(/\D/g, "");
+                return digitos.length >= 8 && digitos.length <= 15 ? "" : "Ingresá un teléfono válido (entre 8 y 15 dígitos).";
+            }
+        },
+        {
+            id: "input-nacimiento",
+            validar: v => {
+                if (!v) return "Seleccioná tu fecha de nacimiento.";
+                return esMayorDeEdad(v, 18) ? "" : "Debés ser mayor de 18 años para postularte.";
+            }
+        },
+        {
+            id: "input-ciudad",
+            validar: v => /^(?=.*[a-zA-ZÀ-ÿ\u00f1\u00d1]).{2,80}$/.test(v) ? "" : "Ingresá una ciudad válida (mínimo 2 caracteres)."
+        },
+        {
+            id: "input-cp",
+            validar: v => /^([0-9]{4}|[A-Za-z][0-9]{4}[A-Za-z]{3})$/.test(v.replace(/\s+/g, "")) ? "" : "Ingresá un código postal válido (ej: 9420 o V9420AAA)."
+        }
+    ];
+
+    configurarValidacionEnVivo(reglasPaso1);
+
+    // Actualizar ícono visual de email válido
+    const inputEmail = document.getElementById("input-email");
+    const checkEmailIcon = document.querySelector(".entrada2 .circle-check");
+    const actualizarIconoEmail = () => {
+        if (!inputEmail || !checkEmailIcon) return;
+        const ok = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(inputEmail.value.trim());
+        checkEmailIcon.style.opacity = ok ? "1" : "0.25";
+    };
+    actualizarIconoEmail();
+    inputEmail?.addEventListener("input", actualizarIconoEmail);
+
     form.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        const checkPriv = form.querySelector('input[name="privacidad"]');
+        const formOk = validarFormulario(reglasPaso1);
+        if (!formOk) return;
+
+        if (checkPriv && !checkPriv.checked) {
+            mostrarErrorCheckbox(checkPriv, "Debés aceptar la política de privacidad para continuar.");
+            return;
+        }
 
         const dataPaso1 = {
             nombre: document.getElementById("input-nombre")?.value.trim() || "",
@@ -171,6 +241,7 @@ function inicializarPaso2(mascota) {
 
     const form = document.querySelector("form");
     if (!form) return;
+    form.noValidate = true;
 
     // Manejo de interacción visual de radios en vivienda
     configurarRadiosVisuales();
@@ -206,8 +277,27 @@ function inicializarPaso2(mascota) {
         }
     }
 
+    const reglasPaso2 = [
+        {
+            id: "input-direccion",
+            validar: v => /^(?=.*[a-zA-ZÀ-ÿ\u00f1\u00d1]).{5,120}$/.test(v) ? "" : "Ingresá una dirección real y completa (mínimo 5 caracteres)."
+        },
+        {
+            id: "input-habitantes",
+            validar: v => v.length >= 3 && /[a-zA-ZÀ-ÿ\u00f1\u00d10-9]/.test(v) ? "" : "Indicá quiénes viven en la casa (mínimo 3 caracteres)."
+        },
+        {
+            id: "input-tiempo",
+            validar: v => v.length >= 1 && /[a-zA-ZÀ-ÿ\u00f1\u00d10-9]/.test(v) ? "" : "Indicá cuántas horas estaría sola al día (ej: 4 horas)."
+        }
+    ];
+
+    configurarValidacionEnVivo(reglasPaso2);
+
     form.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        if (!validarFormulario(reglasPaso2)) return;
 
         const tipoViviendaInput = form.querySelector('input[name="tipo_vivienda"]:checked');
         const tenenciaInput = form.querySelector('input[name="tenencia"]:checked');
@@ -235,6 +325,7 @@ function inicializarPaso3(mascota) {
 
     const form = document.querySelector("form");
     if (!form) return;
+    form.noValidate = true;
 
     configurarRadiosVisuales();
 
@@ -298,9 +389,31 @@ function inicializarPaso3(mascota) {
         radio.addEventListener("change", actualizarResumenPaso3);
     });
 
+    const reglasPaso3 = [
+        {
+            id: "input-detalle",
+            validar: v => v.length >= 15 && /[a-zA-ZÀ-ÿ\u00f1\u00d1]/.test(v) ? "" : "Contanos un poco más en al menos 15 caracteres para ayudar al refugio."
+        }
+    ];
+
+    configurarValidacionEnVivo(reglasPaso3);
+
     // 3. Al enviar la postulación final
     form.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        if (!validarFormulario(reglasPaso3)) return;
+
+        const c1 = form.querySelector('input[name="compromiso1"]');
+        const c2 = form.querySelector('input[name="compromiso2"]');
+        if (c1 && !c1.checked) {
+            mostrarErrorCheckbox(c1, "Debés aceptar este compromiso de adopción responsable.");
+            return;
+        }
+        if (c2 && !c2.checked) {
+            mostrarErrorCheckbox(c2, "Debés confirmar que los datos ingresados son correctos.");
+            return;
+        }
 
         const expInput = form.querySelector('input[name="experiencia"]:checked');
         const otrosInput = form.querySelector('input[name="otros_animales"]:checked');
@@ -514,4 +627,108 @@ function actualizarEstiloRadio(inputActivo) {
             }
         }
     });
+}
+
+/**
+ * Motor de validaciones compartidas para los 3 formularios
+ */
+function esMayorDeEdad(fechaISO, minAnios = 18) {
+    const partes = fechaISO.split("-");
+    if (partes.length !== 3) return false;
+    const anio = parseInt(partes[0], 10);
+    const mes = parseInt(partes[1], 10) - 1;
+    const dia = parseInt(partes[2], 10);
+    if (anio < 1900 || anio > new Date().getFullYear()) return false;
+
+    const nacimiento = new Date(anio, mes, dia);
+    if (Number.isNaN(nacimiento.getTime())) return false;
+
+    const hoy = new Date();
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const diffMes = hoy.getMonth() - nacimiento.getMonth();
+    if (diffMes < 0 || (diffMes === 0 && hoy.getDate() < nacimiento.getDate())) {
+        edad--;
+    }
+    return edad >= minAnios;
+}
+
+function aplicarEstadoErrorCampo(input, mensaje) {
+    const contenedorEntrada = input.closest(".entrada, .entrada2, .entrada3");
+    const campoWrapper = input.closest(".campo-de-formulario, .campo-de-formulario2");
+    if (!campoWrapper) return;
+
+    let msgEl = campoWrapper.querySelector(".mensaje-error");
+    if (mensaje) {
+        if (contenedorEntrada) contenedorEntrada.classList.add("campo-invalido");
+        if (!msgEl) {
+            msgEl = document.createElement("span");
+            msgEl.className = "mensaje-error";
+            msgEl.setAttribute("role", "alert");
+            campoWrapper.appendChild(msgEl);
+        }
+        msgEl.textContent = mensaje;
+    } else {
+        if (contenedorEntrada) contenedorEntrada.classList.remove("campo-invalido");
+        if (msgEl) msgEl.remove();
+    }
+}
+
+function configurarValidacionEnVivo(reglas) {
+    reglas.forEach(regla => {
+        const input = document.getElementById(regla.id);
+        if (!input) return;
+
+        input.addEventListener("blur", () => {
+            const msg = regla.validar(input.value.trim());
+            aplicarEstadoErrorCampo(input, msg);
+        });
+
+        input.addEventListener("input", () => {
+            const contenedorEntrada = input.closest(".entrada, .entrada2, .entrada3");
+            if (contenedorEntrada && contenedorEntrada.classList.contains("campo-invalido")) {
+                const msg = regla.validar(input.value.trim());
+                aplicarEstadoErrorCampo(input, msg);
+            }
+        });
+    });
+}
+
+function validarFormulario(reglas) {
+    let primerInvalido = null;
+
+    reglas.forEach(regla => {
+        const input = document.getElementById(regla.id);
+        if (!input) return;
+        const msg = regla.validar(input.value.trim());
+        aplicarEstadoErrorCampo(input, msg);
+        if (msg && !primerInvalido) {
+            primerInvalido = input;
+        }
+    });
+
+    if (primerInvalido) {
+        primerInvalido.focus();
+        primerInvalido.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+    }
+    return true;
+}
+
+function mostrarErrorCheckbox(checkbox, mensaje) {
+    const label = checkbox.closest("label");
+    if (label) {
+        label.scrollIntoView({ behavior: "smooth", block: "center" });
+        let msgEl = label.parentElement.querySelector(".mensaje-error-check");
+        if (!msgEl) {
+            msgEl = document.createElement("span");
+            msgEl.className = "mensaje-error mensaje-error-check";
+            msgEl.setAttribute("role", "alert");
+            label.insertAdjacentElement("afterend", msgEl);
+        }
+        msgEl.textContent = mensaje;
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && msgEl) msgEl.remove();
+        }, { once: true });
+    }
+    checkbox.focus();
 }
