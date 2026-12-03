@@ -118,7 +118,7 @@ A continuación se fundamentan las decisiones de diseño e interacción de **Bue
 
 Se compartió el enlace público de GitHub Pages (`https://dev-gastong.github.io/interfaz-del-usuario-final/`) con **10 participantes externos**, solicitándoles completar el recorrido completo (filtrar en galería → ingresar a una ficha → completar los 3 pasos del formulario → visualizar el comprobante).
 
-> 📊 **Gráficos y tabla completa de respuestas:** `[INSERTAR LINK AL ARCHIVO EXCEL CON GRÁFICOS Y RESULTADOS COMPLETOS]`
+> 📊 **Gráficos y tabla completa de respuestas:** `https://docs.google.com/spreadsheets/d/1FbdR_-VCcLeCWP3B_ZsOfks_tSeZQUZEGgX8Wqk2OKE/edit?usp=sharing`
 
 ### Resumen cuantitativo obtenido (N = 10)
 
