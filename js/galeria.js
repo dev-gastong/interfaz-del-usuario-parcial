@@ -4,6 +4,12 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Al regresar a la galería principal, habilitamos iniciar una nueva postulación limpia
+    sessionStorage.removeItem("postulacion_enviada");
+    sessionStorage.removeItem("postulacion_paso1");
+    sessionStorage.removeItem("postulacion_paso2");
+    sessionStorage.removeItem("postulacion_paso3");
+
     const contenedorMascotas = document.querySelector(".mascotas");
     const contadorResultados = document.querySelector(".resultados .cantidad");
     const chipsEspecie = document.querySelectorAll(".filtro-chip");

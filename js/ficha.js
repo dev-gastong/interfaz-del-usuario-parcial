@@ -4,6 +4,9 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Permitir iniciar una nueva postulación limpia desde la ficha
+    sessionStorage.removeItem("postulacion_enviada");
+
     const params = new URLSearchParams(window.location.search);
     const mascotaId = (params.get("id") || "luna").toLowerCase();
 

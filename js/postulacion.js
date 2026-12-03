@@ -5,12 +5,19 @@
  */
 
 document.addEventListener("DOMContentLoaded", async () => {
+    const ruta = window.location.pathname.toLowerCase();
+    const esFormulario = ruta.includes("datos_personales.html") || ruta.includes("vivienda.html") || ruta.includes("experiencia_y_revision.html");
+
+    // Si la postulación ya fue enviada, evitar que al volver atrás se edite un formulario ya enviado
+    if (esFormulario && sessionStorage.getItem("postulacion_enviada") === "true") {
+        window.location.replace("galeria.html");
+        return;
+    }
+
     // 1. Obtener o inicializar la mascota seleccionada
     const mascotaActual = await obtenerMascotaPostulacion();
 
     // 2. Identificar en qué paso del formulario estamos
-    const ruta = window.location.pathname.toLowerCase();
-
     if (ruta.includes("datos_personales.html")) {
         inicializarPaso1(mascotaActual);
     } else if (ruta.includes("vivienda.html")) {
@@ -19,6 +26,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         inicializarPaso3(mascotaActual);
     } else if (ruta.includes("confirmacion.html")) {
         inicializarConfirmacion(mascotaActual);
+    }
+});
+
+// Cubre bfcache (botón Atrás en celulares/navegadores móviles)
+window.addEventListener("pageshow", () => {
+    const ruta = window.location.pathname.toLowerCase();
+    const esFormulario = ruta.includes("datos_personales.html") || ruta.includes("vivienda.html") || ruta.includes("experiencia_y_revision.html");
+    if (esFormulario && sessionStorage.getItem("postulacion_enviada") === "true") {
+        window.location.replace("galeria.html");
     }
 });
 
@@ -376,7 +392,7 @@ function inicializarPaso3(mascota) {
             elTipo.textContent = `${textoExp} · ${textoOtros}`;
         }
         if (elDetalle) {
-            elDetalle.textContent = detalleTexto || "Todavía no escribiste el detalle de tu experiencia.";
+            elDetalle.textContent = detalleTexto || "Sin experiencia previa declarada (primera vez).";
         }
         if (elMascota) {
             elMascota.textContent = `Solicitud para ${mascota.nombre} · ${mascota.codigo || "BH-0241"}`;
@@ -389,10 +405,11 @@ function inicializarPaso3(mascota) {
         radio.addEventListener("change", actualizarResumenPaso3);
     });
 
+    // El campo de detalle de experiencia es opcional; solo limitamos longitud máxima razonable
     const reglasPaso3 = [
         {
             id: "input-detalle",
-            validar: v => v.length >= 15 && /[a-zA-ZÀ-ÿ\u00f1\u00d1]/.test(v) ? "" : "Contanos un poco más en al menos 15 caracteres para ayudar al refugio."
+            validar: v => v.length <= 1000 ? "" : "El detalle no puede superar los 1000 caracteres."
         }
     ];
 
@@ -594,6 +611,22 @@ function inicializarConfirmacion(mascota) {
     if (volverFicha) {
         volverFicha.href = `ficha_luna.html?id=${encodeURIComponent(mascota.id)}`;
         volverFicha.textContent = `Volver a la ficha de ${mascota.nombre}`;
+    }
+
+    // Limpiar todos los datos de los pasos del formulario al finalizar
+    sessionStorage.removeItem("postulacion_paso1");
+    sessionStorage.removeItem("postulacion_paso2");
+    sessionStorage.removeItem("postulacion_paso3");
+    sessionStorage.setItem("postulacion_enviada", "true");
+
+    // Interceptar el botón "Atrás" del navegador/celular para redirigir a la galería limpia
+    try {
+        history.pushState(null, "", window.location.href);
+        window.addEventListener("popstate", () => {
+            window.location.replace("galeria.html");
+        });
+    } catch (e) {
+        console.warn("No se pudo interceptar el historial:", e);
     }
 }
 
